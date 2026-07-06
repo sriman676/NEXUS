@@ -60,6 +60,7 @@ class CARWRiskScorer:
     def __init__(self) -> None:
         self.profile = "NORMAL"
         self.active_campaign_ttps: list[str] = []
+        self.weight_drift: dict = {}   # EVOLVE E2 writes signed per-dim drift here (bounded ±cap)
 
     def update_threat_environment(self, active_campaign_ttps: list[str]) -> None:
         self.active_campaign_ttps = list(active_campaign_ttps)
@@ -71,7 +72,10 @@ class CARWRiskScorer:
         self.profile = profile
 
     def active_weights(self) -> dict:
-        return _renormalise(WEIGHT_PROFILES[self.profile])
+        # apply EVOLVE E2 drift on top of the profile, clamp ≥0, then renormalise to 1.0
+        raw = {d: max(0.0, w + self.weight_drift.get(d, 0.0))
+               for d, w in WEIGHT_PROFILES[self.profile].items()}
+        return _renormalise(raw)
 
     def compute_risk_score(self, identity_id: str, anomaly_score: float, identity_graph,
                            threat_context: float = 0.0, vuln_exposure: float = 0.0) -> RiskScore:

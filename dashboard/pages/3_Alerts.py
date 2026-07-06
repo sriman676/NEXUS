@@ -51,8 +51,8 @@ if feats:
 st.markdown("#### Analyst verdict")
 b1, b2, _ = st.columns([1, 1, 4])
 if b1.button("✅ True positive"):
-    r = api_post(f"/api/feedback/alert/{sel}", {"verdict": "TP", "operator_id": "analyst"})
-    st.toast("Feedback recorded (EVOLVE loop wires this in P9)" if not r else "Recorded", icon="✅")
+    api_post(f"/api/feedback/alert/{sel}", {"verdict": "TP", "operator_id": "analyst"})
+    st.toast("Recorded — feeds the EVOLVE threshold tuner", icon="✅")
 if b2.button("❌ False positive"):
     api_post(f"/api/feedback/alert/{sel}", {"verdict": "FP", "operator_id": "analyst"})
-    st.toast("Feedback recorded (EVOLVE loop wires this in P9)", icon="🗑️")
+    st.toast("Recorded — repeated FPs raise this cohort's threshold next cycle", icon="🗑️")

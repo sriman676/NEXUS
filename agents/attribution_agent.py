@@ -118,12 +118,20 @@ class AttributionAgent(BaseAgent):
             predicted = await self._predict_next([c["id"] for c in cluster])
             campaign = parsed.get("campaign_id") or "UNATTRIBUTED-CAMPAIGN-1"
 
+            # EVOLVE E5: institutional memory — a similar confirmed incident attributes faster
+            citations = list(corpus_tids[:6])
+            confidence = float(parsed.get("attribution_confidence", 0.5))
+            past = self._recall_incident(extra, profile["role"])
+            if past:
+                citations.insert(0, past)
+                confidence = min(1.0, confidence + 0.15)
+
             result = AttributionResult(
                 event_id=state.anomaly_event.event_id, identity_id=identity_id,
                 ttp_cluster=cluster, campaign_id=campaign, kill_chain_stage=stage,
                 predicted_next_ttps=predicted,
-                attribution_confidence=float(parsed.get("attribution_confidence", 0.5)),
-                citations=corpus_tids[:6], timestamp=datetime.now(timezone.utc),
+                attribution_confidence=confidence,
+                citations=citations, timestamp=datetime.now(timezone.utc),
                 llm_used=(resp.source == "nim"))
             state.attribution = result
             self.engine.scorer.update_threat_environment([c["id"] for c in cluster])
@@ -145,6 +153,18 @@ class AttributionAgent(BaseAgent):
             if h in self._HINT_STAGE:
                 return self._HINT_STAGE[h]
         return "Unknown"
+
+    def _recall_incident(self, extra_terms: str, role: str) -> str | None:
+        """Query nexus_incidents (EVOLVE write-back). Returns a citation id for a close match."""
+        if self.chroma is None:
+            return None
+        try:
+            hits = self.chroma.query("nexus_incidents", f"{extra_terms} {role}".strip(), n_results=1)
+            if hits and hits[0].get("distance", 1.0) < 0.6:   # cosine distance → similar
+                return f"incident:{(hits[0].get('metadata') or {}).get('identity', 'past')}"
+        except Exception:  # noqa: BLE001 — memory recall is best-effort
+            pass
+        return None
 
     def _stage_from(self, chunks: list[dict]) -> str:
         for c in chunks:

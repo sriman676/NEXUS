@@ -41,6 +41,12 @@ for i, sname in enumerate(stages):
 # ---- technique cards with citations + CONFIRM/REJECT ----
 st.markdown("#### Attributed techniques (cited to retrieved ATT&CK chunks)")
 latest = feed[0]
+# EVOLVE E5: a citation prefixed "incident:" means institutional memory matched a past case
+_past = [c for c in (latest.get("citations") or []) if str(c).startswith("incident:")]
+if _past:
+    st.markdown("### " + pill("🧠 similar past incident recalled", WARN) +
+                f" <span style='color:{MUTED}'>{', '.join(_past)} — attributed faster from memory</span>",
+                unsafe_allow_html=True)
 for t in latest["ttp_cluster"]:
     with st.container():
         st.markdown(
@@ -51,10 +57,10 @@ for t in latest["ttp_cluster"]:
 c1, c2, _ = st.columns([1, 1, 4])
 if c1.button("✅ Confirm attribution"):
     api_post(f"/api/feedback/attribution/{latest['id']}", {"verdict": "CONFIRM", "operator_id": "analyst"})
-    st.toast("Confirmed (EVOLVE stores this in P9)", icon="✅")
+    st.toast("Confirmed — nudges CARW weights + writes institutional memory next cycle", icon="✅")
 if c2.button("❌ Reject"):
     api_post(f"/api/feedback/attribution/{latest['id']}", {"verdict": "REJECT", "operator_id": "analyst"})
-    st.toast("Rejected (EVOLVE stores this in P9)", icon="🗑️")
+    st.toast("Rejected — reverses the CARW weight nudge next cycle", icon="🗑️")
 
 if latest.get("predicted_next_ttps"):
     st.markdown(f"### 🔮 Predicted next move: {pill(', '.join(latest['predicted_next_ttps']), WARN)}",

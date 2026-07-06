@@ -142,5 +142,47 @@
     "phase": "build_detector",
     "seconds": 0.161,
     "cache_hit": true
+  },
+  {
+    "ts": "2026-07-06T13:01:26Z",
+    "phase": "build_detector",
+    "seconds": 0.401,
+    "cache_hit": true
+  },
+  {
+    "ts": "2026-07-06T13:20:12Z",
+    "phase": "build_detector",
+    "seconds": 0.163,
+    "cache_hit": true
+  },
+  {
+    "ts": "2026-07-06T13:21:39Z",
+    "phase": "build_detector",
+    "seconds": 0.191,
+    "cache_hit": true
+  },
+  {
+    "ts": "2026-07-06T13:21:40Z",
+    "phase": "build_detector",
+    "seconds": 0.164,
+    "cache_hit": true
+  },
+  {
+    "ts": "2026-07-06T13:33:47Z",
+    "phase": "build_detector",
+    "seconds": 0.168,
+    "cache_hit": true
+  },
+  {
+    "ts": "2026-07-06T13:35:19Z",
+    "phase": "build_detector",
+    "seconds": 0.156,
+    "cache_hit": true
+  },
+  {
+    "ts": "2026-07-06T13:35:19Z",
+    "phase": "build_detector",
+    "seconds": 0.182,
+    "cache_hit": true
   }
 ]

@@ -53,6 +53,23 @@ k2.metric("Active alerts", len(alerts))
 k3.metric("Mean time to detect", f"{mttd}s" if mttd != "—" else "—")
 k4.metric("Pending approvals", len(pending))
 
+# ---- live detection config (data-driven: re-read every refresh, never hardcoded) ----
+evolve = api_get("/api/evolve/status") or {}
+drift = evolve.get("drift_summary", {}) if isinstance(evolve, dict) else {}
+if drift:
+    thr = drift.get("thresholds", {})
+    base = drift.get("base_threshold", 0.65)
+    tuned = {c: v for c, v in thr.items() if abs(v - base) > 1e-6}
+    wdrift = {d: v for d, v in (drift.get("weight_drift") or {}).items() if abs(v) > 1e-6}
+    cfg = (f"config **v{evolve.get('current_config_version', 0)}** · "
+           f"cycles {evolve.get('cycle_count', 0)} · base threshold {base:.2f}")
+    if tuned:
+        cfg += " · tuned: " + ", ".join(f"{c}={v:.2f}" for c, v in tuned.items())
+    if wdrift:
+        cfg += " · CARW drift: " + ", ".join(f"{d}{v:+.2f}" for d, v in wdrift.items())
+    badge = pill("● EVOLVED", THREAT) if (tuned or wdrift) else pill("● baseline", MUTED)
+    st.markdown(f"{badge} <span style='color:{MUTED}'>{cfg}</span>", unsafe_allow_html=True)
+
 # ---- live pipeline flow ----
 st.markdown("#### Live pipeline — data flows left → right; stations light up as the attack runs")
 stats = {"logs": len(alerts), "hidra": len(identities), "anom": len(alerts),

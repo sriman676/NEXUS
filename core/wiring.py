@@ -75,9 +75,12 @@ def build_graph(settings, session_factory=None) -> IdentityGraph:
 
 
 def build_hidra(settings, session_factory=None, detector: HybridDetector | None = None) -> HIDRAEngine:
+    from evolve.engine import LiveConfig
     graph = build_graph(settings, session_factory)
     det = detector or load_or_train_detector(settings)
-    return HIDRAEngine(graph, det, CARWRiskScorer())
+    engine = HIDRAEngine(graph, det, CARWRiskScorer())
+    engine.live_config = LiveConfig(settings, engine.scorer)
+    return engine
 
 
 def build_orchestrator(settings, session_factory, llm_client, chroma_client,

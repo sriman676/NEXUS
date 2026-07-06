@@ -1,5 +1,5 @@
 """P7 API tests (docs/TESTING.md §3-P7): every endpoint 200 + schema-valid on seeded state;
-approve executes a playbook and closes the escalation; /api/audit verified=true; evolve stubs 501."""
+approve executes a playbook and closes the escalation; /api/audit verified=true; evolve endpoints live (P9)."""
 from __future__ import annotations
 
 import asyncio
@@ -101,6 +101,17 @@ async def test_twin(api):
     assert (await api.get("/api/twin/graph")).json()["nodes"]
 
 
-async def test_evolve_stubs_501(api):
-    assert (await api.get("/api/evolve/status")).status_code == 501
-    assert (await api.post("/api/feedback/alert/xyz", json={"verdict": "TP"})).status_code == 501
+async def test_evolve_endpoints(api):
+    status = (await api.get("/api/evolve/status")).json()
+    assert status["enabled"] is True and "drift_summary" in status
+    # feedback on a real alert records; unknown 404; bad verdict 422
+    eid = (await api.get("/api/alerts")).json()[0]["event_id"]
+    assert (await api.post(f"/api/feedback/alert/{eid}", json={"verdict": "FP"})).status_code == 200
+    assert (await api.post("/api/feedback/alert/nope", json={"verdict": "FP"})).status_code == 404
+    assert (await api.post(f"/api/feedback/alert/{eid}", json={"verdict": "BAD"})).status_code == 422
+    # a cycle runs, bumps version, and stays freezable
+    cyc = (await api.post("/api/evolve/cycle")).json()
+    assert cyc["config_version"] >= 1
+    assert (await api.post("/api/evolve/freeze")).json()["enabled"] is False
+    assert (await api.post("/api/evolve/unfreeze")).json()["enabled"] is True
+    assert (await api.get("/api/evolve/log")).status_code == 200

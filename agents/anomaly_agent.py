@@ -47,7 +47,9 @@ class AnomalyAgent(BaseAgent):
             anomaly = risk.dimension_breakdown["behavioural_anomaly"]
             eid = event_id_for(raw)
             self._persist_raw(eid, raw)
-            if anomaly > self.settings.anomaly_threshold:
+            lc = getattr(self.engine, "live_config", None)
+            threshold = lc.threshold_for(identity_id) if lc else self.settings.anomaly_threshold
+            if anomaly > threshold:
                 contribs = self.engine.detector.contributors(identity_id, raw, k=3)
                 top = [(FEATURE_COLUMNS[i], z) for i, z in contribs]
                 ev = AnomalyEvent(event_id=eid, identity_id=identity_id, anomaly_score=anomaly,

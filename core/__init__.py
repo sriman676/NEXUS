@@ -12,6 +12,7 @@ class HIDRAEngine:
         self.graph = graph
         self.detector = detector
         self.scorer = scorer or CARWRiskScorer()
+        self.live_config = None   # EVOLVE LiveConfig, bound in wiring.build_hidra
         self._last_risk: dict[str, RiskScore] = {}
         self._vuln_exposure: dict[str, float] = {}
 
