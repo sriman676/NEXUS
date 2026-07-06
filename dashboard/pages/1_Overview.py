@@ -101,3 +101,31 @@ with d2:
         st.markdown(f"{pill(r['risk_level'], LEVEL_COLOR[r['risk_level']])} "
                     f"**{r['identity_id']}** · score {r['composite_score']:.2f} · "
                     f"blast {r['blast_radius']}", unsafe_allow_html=True)
+
+# ---- benchmark card (every number FROM eval/run_benchmarks.py → metrics.json; nothing hand-typed) ----
+st.markdown("#### Benchmarks")
+if not metrics.get("available", "detection" in metrics):
+    st.info("Run `python eval/run_benchmarks.py` to populate measured metrics.")
+else:
+    det = metrics.get("detection", {})
+    base = (metrics.get("baseline") or {}).get("detection", {})
+    attr = metrics.get("attribution", {})
+    mt = metrics.get("mttd", {})
+    ad = metrics.get("audit", {})
+    b1, b2, b3, b4 = st.columns(4)
+    b1.metric("Detection precision", f"{det.get('precision', 0):.2f}",
+              delta=f"{det.get('precision', 0) - base.get('precision', 0):+.2f} vs baseline")
+    b2.metric("Recall", f"{det.get('recall', 0):.2f}",
+              delta=f"{det.get('recall', 0) - base.get('recall', 0):+.2f} vs baseline")
+    b3.metric("Median MTTD (sim)", f"{mt.get('median_s', '—')}s")
+    b4.metric("Attribution acc.", f"{attr.get('accuracy', 0):.2f}")
+    ev = metrics.get("evolution")
+    if ev:
+        st.markdown(
+            f"<div class='nx-card'>{pill('A/B self-evolution', THREAT)} "
+            f"false positives {ev.get('fp_before')}→{ev.get('fp_after')} · "
+            f"attribution confidence {ev.get('attribution_conf_before')}→{ev.get('attribution_conf_after')} "
+            f"after {ev.get('cycles')} bounded cycle(s)</div>", unsafe_allow_html=True)
+    st.caption(f"chain verified: {ad.get('chain_verified')} · "
+               f"generated {metrics.get('generated_at', '—')} · git {metrics.get('git_sha', '—')} "
+               "— provenance for every number")

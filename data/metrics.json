@@ -1,0 +1,71 @@
+{
+  "detection": {
+    "precision": 0.136,
+    "recall": 1.0,
+    "fpr": 0.268,
+    "f1": 0.24,
+    "tp": 6,
+    "fp": 38,
+    "fn": 0,
+    "tn": 104
+  },
+  "mttd": {
+    "per_stage_s": {
+      "1": 60.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0
+    },
+    "median_s": 0.0,
+    "note": "simulated clock"
+  },
+  "attribution": {
+    "hits": 5,
+    "expected": 6,
+    "accuracy": 0.833,
+    "mean_confidence": 0.5,
+    "citation_coverage": 1.0
+  },
+  "response": {
+    "autonomous_actions": 2,
+    "escalations": 19,
+    "automation_rate": 0.095,
+    "gate_violations": 0
+  },
+  "audit": {
+    "chain_verified": true,
+    "chain_length": 25,
+    "action_coverage": 1.0
+  },
+  "baseline": {
+    "detection": {
+      "precision": 0.095,
+      "recall": 0.333,
+      "fpr": 0.134,
+      "f1": 0.148,
+      "tp": 2,
+      "fp": 19,
+      "fn": 4,
+      "tn": 123
+    },
+    "note": "static |z|>3 on bytes_out+failed_auth only; no identity/graph/adaptation"
+  },
+  "stages_detected": 6,
+  "stages_total": 6,
+  "generated_at": "2026-07-06T16:03:09Z",
+  "git_sha": "125b6fe",
+  "evolution": {
+    "fp_before": 38,
+    "fp_after": 38,
+    "mttd_before_s": 0.0,
+    "mttd_after_s": 0.0,
+    "attribution_conf_before": 0.5,
+    "attribution_conf_after": 0.503,
+    "config_version_after": 1,
+    "cycles": 1,
+    "note": "bounded design \u2192 small deltas expected; reported honestly (EVAL.md \u00a72)"
+  },
+  "charts": []
+}
