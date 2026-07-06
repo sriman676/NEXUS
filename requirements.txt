@@ -1,0 +1,42 @@
+# Core framework
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+
+# LLM — NVIDIA NIM via OpenAI-compatible SDK (NO langgraph, NO anthropic SDK)
+openai                       # points at NIM base_url; model from env NIM_MODEL
+
+# ML / anomaly detection
+scikit-learn
+numpy
+pandas
+scipy
+joblib
+
+# RAG / vector DB
+chromadb
+sentence-transformers        # local embeddings (all-MiniLM-L6-v2)
+
+# Identity graph
+networkx
+
+# Database (SQLite — no Postgres, no psycopg2)
+sqlalchemy
+
+# HTTP
+httpx
+requests
+
+# Dashboard
+streamlit
+plotly
+pyvis                        # graph viz; verify Streamlit embed at build, else fall back to plotly network
+
+# Utilities
+tenacity                     # LLM retry
+
+# Test
+pytest
+pytest-asyncio

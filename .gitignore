@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/nexus.db
+data/nexus.db-*
+chroma_store/
+models/*.joblib
+models/archive/
+data/raw/cicids2017/
+.pytest_cache/
+*.egg-info/
