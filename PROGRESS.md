@@ -8,7 +8,7 @@
 | P1 | Data layer + SILENT VAULT A/B | ☑ | P1: data layer | pytest test_data 6✓, determinism✓ |
 | P2 | HIDRA core (graph, features, CARW) | ☑ | P2: hidra core | pytest test_hidra 7✓ |
 | P3 | RAG (ATT&CK + advisories) | ☑ | P3: rag | pytest test_rag 5✓; 697 techniques ingested; 40-subset committed |
-| P4 | LLM layer (NIM + offline cache) | ☐ | | |
+| P4 | LLM layer (NIM + offline cache) | ☑ | P4: llm layer | pytest test_llm 6✓; recorder 100% coverage; NIM mocked |
 | P5 | Agents 1–3 + orchestrator + playbooks + audit chain | ☐ | | |
 | P6 | Vuln + Twin | ☐ | | |
 | P7 | API (evolve stubbed) | ☐ | | |
@@ -37,7 +37,7 @@
 - (none yet)
 
 ## Verified-at-build facts (things the spec flagged as unverified — record what was actually confirmed)
-- NIM base URL / model: unverified (deferred to P4; owner confirms before online use)
+- NIM base URL / model: endpoint UNVERIFIED (no live NVIDIA docs access at build; owner must confirm base_url + NIM_MODEL before online use). openai SDK 2.44.0 verified: OpenAI(base_url,api_key).chat.completions.create(model,messages,temperature,max_tokens). Offline default needs neither.
 - ATT&CK distribution URL used: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json (resolves; 697 techniques parsed)
 - Scenario T-ID round-trip corrections: NONE needed — all 6 (T1110, T1078, T1078.004, T1021, T1005, T1041) exist in corpus
 - RAG note: chromadb default ONNX all-MiniLM-L6-v2 embeddings (79MB) cached at first setup; first setup needs network (embed model + ATT&CK), recorded demo runs offline after setup
