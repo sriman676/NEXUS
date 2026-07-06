@@ -1,0 +1,35 @@
+Matplotlib is building the font cache; this may take a moment.
+{
+  "detection": {
+    "precision": 0.136,
+    "recall": 1.0,
+    "fpr": 0.268,
+    "f1": 0.24,
+    "tp": 6,
+    "fp": 38,
+    "fn": 0,
+    "tn": 104
+  },
+  "attribution": {
+    "hits": 5,
+    "expected": 6,
+    "accuracy": 0.833,
+    "mean_confidence": 0.506,
+    "citation_coverage": 1.0
+  },
+  "response": {
+    "autonomous_actions": 2,
+    "escalations": 19,
+    "automation_rate": 0.095,
+    "gate_violations": 0
+  },
+  "audit": {
+    "chain_verified": true,
+    "chain_length": 25,
+    "action_coverage": 1.0
+  },
+  "stages_detected": 6
+}
+
+wrote data/metrics.json (git e74b17f) + 2 charts
+EVAL_EXIT:0
