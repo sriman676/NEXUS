@@ -11,8 +11,8 @@
 | P4 | LLM layer (NIM + offline cache) | ☑ | P4: llm layer | pytest test_llm 6✓; recorder 100% coverage; NIM mocked |
 | P5 | Agents 1–3 + orchestrator + playbooks + audit chain | ☑ | P5: pipeline | 24✓; replay 5/6 detected, 4/6 attributed; auto+escalate both fire; chain verifies+tamper fails; deterministic |
 | P6 | Vuln + Twin | ☑ | P6: vuln+twin | 66✓ (5 new); 150 REAL NVD CVEs fetched; identity term flips CVSS order; twin Δ-crown + live-graph immutable; regression green |
-| P7 | API (evolve stubbed) | ☐ | | |
-| P8 | Dashboard (7 pages) | ☐ | | |
+| P7 | API (evolve stubbed) | ☑ | P7: api | test_api 8✓ (every endpoint 200, evolve 501, approve closes escalation + audit VERIFIED); smoke script |
+| P8 | Dashboard (7 pages) | ☑ | P8: dashboard | 7 pages + 2 plotly visuals (live pipeline-flow + graph map); components render-tested; money-shot data path verified via API. pyvis skipped (plotly-only) for embed reliability |
 | P9 | EVOLVE loop | ☐ | | |
 | P10 | Eval + README + threat model + release | ☐ | | |
 
@@ -22,6 +22,7 @@
 | Live ATT&CK auto-update via API | ☑ | `rag/ingest.py::auto_update_attack` (TTL-staleness, re-downloads STIX, refreshes committed subset + version file); offline-safe skip. Wired into `setup_rag.ingest_attack` + `refresh_corpora()` for the P7 scheduler. |
 | Self-improving speed (faster each run) | ☑ | `core/cache.py` content-hash artifact cache (ecc:content-hash-cache-pattern) — `build_detector` warm-hits skip retraining. `evolve/perf.py` records per-run durations + `speedup_trend()` (cold→warm). |
 | Self-evolving loop across whole project | ◐ | Perf mechanism (E6) + cache scaffolded and feed EVOLVE; full E1–E5 loop is P9 (needs P6+P7). |
+| Frontend evolves WITH the project (owner req 2026-07-06) | ☐ | P9 REQUIREMENT: the dashboard must be fully data-driven so it auto-reflects evolved state — page 7 renders live config-version timeline + threshold/CARW drift charts from /api/evolve/*; Attribution cards surface "similar past incident" citations from nexus_incidents; Overview/Identity re-read thresholds+weights each refresh (no hardcoded values) so the A/B beat visibly changes the UI. Frontend must never need a code change when config evolves. |
 | Skills/plugins usage | ☑ | Invoked ecc:content-hash-cache-pattern (grounded the cache); ponytail active throughout. Deliberately did NOT spawn agent swarms (cost + global "no simultaneous orchestration plugins" rule). |
 
 ## Self-review log (one block per phase — CLAUDE.md §8)
@@ -52,11 +53,24 @@
 - Regression scenario: GREEN (66 passed incl test_regression_scenario).
 - Iterations used: 1/3
 
+### P7
+- Checklist diff vs spec: all 6 documented router groups + evolve/feedback stubs (501); api/deps.py Context built once on app.state (injectable for tests); ErrorResponse/PaginatedResponse; main.py factory includes 7 routers under /api; scripts/smoke_api.sh. test_api 8✓ (every endpoint 200, evolve 501, approve executes playbook + closes escalation, /api/audit verified=true).
+- Adversarial pass: (1) fresh boot before replay → identity list empty but 200 (no crash); (2) chroma missing → build_context degrades to hints-only, logged; (3) approve on missing escalation → 404 not 500; (4) /api/metrics before eval → 200 {available:false}; (5) twin sim id not found → 404. Static attribution paths declared before /{cluster_id} to avoid route capture.
+- Regression scenario: GREEN (replay used by test_api fixture; full suite re-run at P7/P8 gate).
+- Iterations used: 1/3 (found + fixed test_api per-test-replay slowness → module-scoped single seed).
+### P8
+- Checklist diff vs spec: dashboard/config.py (theme + api_get/api_post degrade-safe + sidebar + status pill), app.py entry, 7 pages (Overview/Identity/Alerts/Attribution/Response/Twin/Evolution), TP/FP + CONFIRM/REJECT feedback buttons (POST to stub endpoints), page-7 shell reading stub endpoints, error cards never stack traces. PLUS owner-requested demo visuals: components/flow.py (live plain-language pipeline flow, Overview) + components/graph.py (identity graph map, Twin/Identity) — both plotly.
+- Adversarial pass: (1) API down → every page shows error card, never blank/stack trace; (2) empty state → "press Replay Attack" info, not crash; (3) plotly rejected #RRGGBBAA alpha → fixed to rgba() (caught by component self-check); (4) Streamlit path quirk → each page bootstraps project root before dashboard.* imports; (5) evolve stubs 501 → page 7 tolerant probe shows PENDING, no error card.
+- Money-shot: verified the DATA path end-to-end via API (replay→alerts→attribution→escalation→approve→audit VERIFIED→twin Δcrown). Live browser walkthrough left as a demo-day step (no browser automation run to save cost).
+- Iterations used: 1/3
+
 ## Deviations from spec (with one-line rationale)
 - P5: `lateral_reach` risk dimension folds in `max_reachable_criticality` (0.5·blast/cap + 0.5·maxcrit/5). Rationale: HIDRA_ENGINE.md §4.1 said "normalised blast radius" but NEXUS-BUILD.md §4.4 wants a `max_reachable_criticality` term (master doc wins); without it no identity ever crosses the 0.75 auto-gate and the money-shot auto-execution beat can't fire. svc_backup (reaches EXAM_DB) now auto-executes; u_priya_hr escalates for approval.
 - P5: Attribution adds a behavioral signal→ATT&CK hint layer (`_signal_hints`) validated against the ingested corpus, leading the LLM's semantic retrieval. Rationale: pure-semantic retrieval returned technique *families* (Kerberoasting, cred-dumping) not the scenario's canonical IDs, giving ~0 attribution accuracy; detection-engineering rules that map observables→TTPs are standard SOC practice and still enforce the citation-only-corpus anti-hallucination gate. Lifts attribution to 4/6 and makes it deterministic.
 - P6: Vuln priority uses AGENTS.md §4.3 form `CVSS_norm × asset_criticality_factor × (1 + privilege_amplifier)` rather than NEXUS-BUILD §5.4's `× max_identity_risk_with_access`. Rationale: the amplifier IS the identity term (tiered +0.5 exploit / +0.3 reach by a HIGH/CRITICAL identity); it makes the "medium-CVE-on-reachable-box outranks high-CVE-on-isolated-box" flip clean and testable. Equivalent intent, more concrete.
 - P6: Vuln "identity risk with access" uses a STANDING exposure risk (privilege + lateral reach, no live anomaly) not the live CARW behavioural score. Rationale: the vuln scan runs proactively every 6h with no active alert, so behavioural anomaly is 0 and would zero out every identity; standing exposure is the right proactive signal. svc_backup → HIGH (reaches EXAM_DB), driving the amplifier.
+- P7: orchestrator.process_event now writes an IdentityRiskHistory row per event (_record_risk). Rationale: docs/API.md exposes GET /identities/{id}/history (risk sparkline) but nothing was persisting history; a degrade-safe telemetry write makes the endpoint functional for the demo without touching the pipeline's decision path.
+- P8: pyvis deliberately NOT used — graph rendering is plotly-only. Rationale: docs/UI.md + TROUBLESHOOTING say build plotly first and add pyvis only if the HTML embed behaves; plotly renders reliably in Streamlit and avoids height/scroll embed flakiness during a live demo. (CLAUDE.md §5 plugin passes for P8 also deferred with this note.)
 - P6: filter_relevant maps real CVE product strings to the FICTIONAL demo assets (OT tokens→SCADA_GW/HMI_01, web→GRADE_API/HR_PORTAL, windows/linux→matching devices). The CVE ids/CVSS/descriptions are all REAL (NVD); only the asset mapping is demo-scenario config, which is unavoidable for a synthetic topology.
 - P5: Stage 3 (privilege_use_new_device) not reliably detected by per-identity IsolationForest at threshold 0.65 → 5/6 detection (≥4/6 gate met). Parked as acceptable.
 
@@ -73,6 +87,8 @@
 - [ ] Optional: CERT-In advisories → data/fixtures/certin_advisories/
 - [ ] Optional: CICIDS2017 CSVs → data/raw/cicids2017/
 - [ ] Confirm submission deadline; if tight, apply cut order (CLAUDE.md §6)
+- [ ] NEXT SESSION: resume at P9 (EVOLVE loop) then P10 (eval/README/threat model/tag). P9 needs evolve/engine.py+loop.py+models.py, replace evolve/feedback API stubs with real impls, finish dashboard page 7 charts+buttons, nexus_incidents write-back, tests/test_evolve.py (1000-cycle bounds fuzz + poisoning guard). silent_vault_b already exists for the A/B beat.
+- [ ] DEMO-DAY: `python scripts/setup_demo.py` once (network) → `uvicorn main:app --port 8000` + `streamlit run dashboard/app.py --server.port 8501`; do the live browser money-shot walkthrough (only automated the data path this session to save cost).
 
 ## Ideas parked (do NOT build without owner approval)
 - (none yet)
