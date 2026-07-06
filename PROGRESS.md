@@ -7,7 +7,7 @@
 | P0 | Scaffold | ☑ | P0: scaffold | pytest 3✓, compileall✓, import main✓ |
 | P1 | Data layer + SILENT VAULT A/B | ☑ | P1: data layer | pytest test_data 6✓, determinism✓ |
 | P2 | HIDRA core (graph, features, CARW) | ☑ | P2: hidra core | pytest test_hidra 7✓ |
-| P3 | RAG (ATT&CK + advisories) | ☐ | | |
+| P3 | RAG (ATT&CK + advisories) | ☑ | P3: rag | pytest test_rag 5✓; 697 techniques ingested; 40-subset committed |
 | P4 | LLM layer (NIM + offline cache) | ☐ | | |
 | P5 | Agents 1–3 + orchestrator + playbooks + audit chain | ☐ | | |
 | P6 | Vuln + Twin | ☐ | | |
@@ -38,8 +38,9 @@
 
 ## Verified-at-build facts (things the spec flagged as unverified — record what was actually confirmed)
 - NIM base URL / model: unverified (deferred to P4; owner confirms before online use)
-- ATT&CK distribution URL used: TBD (P3)
-- Scenario T-ID round-trip corrections: TBD (P3 round-trip gate)
+- ATT&CK distribution URL used: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json (resolves; 697 techniques parsed)
+- Scenario T-ID round-trip corrections: NONE needed — all 6 (T1110, T1078, T1078.004, T1021, T1005, T1041) exist in corpus
+- RAG note: chromadb default ONNX all-MiniLM-L6-v2 embeddings (79MB) cached at first setup; first setup needs network (embed model + ATT&CK), recorded demo runs offline after setup
 - Pinned versions of churn-prone deps: chromadb 1.5.9, openai 2.44.0, streamlit 1.58.0, networkx 3.6.1, scikit-learn 1.9.0, pydantic 2.13.4, sqlalchemy 2.0.51, numpy 2.5.1 (full set in requirements.lock.txt)
 - Env: Windows, Python 3.12.10, venv at .venv; networkx node_link_data uses edges="links" (probed)
 

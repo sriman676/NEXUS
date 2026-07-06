@@ -1,0 +1,612 @@
+[
+  {
+    "id": "T1110",
+    "name": "Brute Force",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.(Citation: TrendMicro Pawn Storm Dec 2020) Without knowledge of the password for an account or set of accounts, an adversary may systematically guess the password using a repetitive or iterative mechanism.(Citation: Dragos Crashoverride 2018) Brute forcing passwords can take place via interaction with a service that will check the validity of those credentials or ",
+    "detection": "",
+    "platforms": [
+      "Containers",
+      "ESXi",
+      "IaaS",
+      "Identity Provider",
+      "Linux",
+      "macOS",
+      "Network Devices",
+      "Office Suite",
+      "SaaS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1078",
+    "name": "Valid Accounts",
+    "tactics": [
+      "stealth",
+      "persistence",
+      "privilege-escalation",
+      "initial-access"
+    ],
+    "description": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop.(Citation: volexity_0day_sophos_FW) Compromised credent",
+    "detection": "",
+    "platforms": [
+      "Containers",
+      "ESXi",
+      "IaaS",
+      "Identity Provider",
+      "Linux",
+      "macOS",
+      "Network Devices",
+      "Office Suite",
+      "SaaS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1078.004",
+    "name": "Cloud Accounts",
+    "tactics": [
+      "stealth",
+      "persistence",
+      "privilege-escalation",
+      "initial-access"
+    ],
+    "description": "Valid accounts in cloud environments may allow adversaries to perform actions to achieve Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Cloud accounts are those created and configured by an organization for use by users, remote support, services, or for administration of resources within a cloud service provider or SaaS application. Cloud Accounts can exist solely in the cloud; alternatively, they may be hybrid-joined between on-premises systems and the cloud through sync",
+    "detection": "",
+    "platforms": [
+      "IaaS",
+      "Identity Provider",
+      "Office Suite",
+      "SaaS"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021",
+    "name": "Remote Services",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to log into a service that accepts remote connections, such as telnet, SSH, and VNC. The adversary may then perform actions as the logged-on user.\n\nIn an enterprise environment, servers and workstations can be organized into domains. Domains provide centralized identity management, allowing users to login using one set of credentials across the entire network. If an adversary is able to obtain a set of valid domain c",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "IaaS",
+      "ESXi"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1005",
+    "name": "Data from Local System",
+    "tactics": [
+      "collection"
+    ],
+    "description": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior to Exfiltration.\n\nAdversaries may do this using a [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059), such as [cmd](https://attack.mitre.org/software/S0106) as well as a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008), which have functionality to interac",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS",
+      "Network Devices",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1041",
+    "name": "Exfiltration Over C2 Channel",
+    "tactics": [
+      "exfiltration"
+    ],
+    "description": "Adversaries may steal data by exfiltrating it over an existing command and control channel. Stolen data is encoded into the normal communications channel using the same protocol as command and control communications.",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1001",
+    "name": "Data Obfuscation",
+    "tactics": [
+      "command-and-control"
+    ],
+    "description": "Adversaries may obfuscate command and control traffic to make it more difficult to detect.(Citation: Bitdefender FunnyDream Campaign November 2020) Command and control (C2) communications are hidden (but not necessarily encrypted) in an attempt to make the content more difficult to discover or decipher and to make the communication less conspicuous and hide commands from being seen. This encompasses many methods, such as adding junk data to protocol traffic, using steganography, or impersonating",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1001.001",
+    "name": "Junk Data",
+    "tactics": [
+      "command-and-control"
+    ],
+    "description": "Adversaries may add junk data to protocols used for command and control to make detection more difficult.(Citation: FireEye SUNBURST Backdoor December 2020) By adding random or meaningless data to the protocols used for command and control, adversaries can prevent trivial methods for decoding, deciphering, or otherwise analyzing the traffic. Examples may include appending/prepending data with junk characters or writing junk characters between significant characters. ",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1001.002",
+    "name": "Steganography",
+    "tactics": [
+      "command-and-control"
+    ],
+    "description": "Adversaries may use steganographic techniques to hide command and control traffic to make detection efforts more difficult. Steganographic techniques can be used to hide data in digital messages that are transferred between systems. This hidden information can be used for command and control of compromised systems. In some cases, the passing of files embedded using steganography, such as image or document files, can be used for command and control. ",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "ESXi"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1001.003",
+    "name": "Protocol or Service Impersonation",
+    "tactics": [
+      "command-and-control"
+    ],
+    "description": "Adversaries may impersonate legitimate protocols or web service traffic to disguise command and control activity and thwart analysis efforts. By impersonating legitimate protocols or web services, adversaries can make their command and control traffic blend in with legitimate network traffic.  \n\nAdversaries may impersonate a fake SSL/TLS handshake to make it look like subsequent traffic is SSL/TLS encrypted, potentially interfering with some security tooling, or to make the traffic look like it ",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003",
+    "name": "OS Credential Dumping",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password. Credentials can be obtained from OS caches, memory, or structures.(Citation: Brining MimiKatz to Unix) Credentials can then be used to perform [Lateral Movement](https://attack.mitre.org/tactics/TA0008) and access restricted information.\n\nSeveral of the tools mentioned in associated sub-techniques may be used by both adversaries and professional se",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003.001",
+    "name": "LSASS Memory",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested by an administrative user or SYSTEM and used to conduct [Lateral Movement](https://attack.mitre.org/tactics/TA0008) using [Use Alternate Authentication Material](https://attack.mitre.org/techniques/T15",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003.002",
+    "name": "Security Account Manager",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may attempt to extract credential material from the Security Account Manager (SAM) database either through in-memory techniques or through the Windows Registry where the SAM database is stored. The SAM is a database file that contains local accounts for the host, typically those found with the <code>net user</code> command. Enumerating the SAM database requires SYSTEM level access.\n\nA number of tools can be used to retrieve the SAM file through in-memory techniques:\n\n* pwdumpx.exe\n* ",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003.003",
+    "name": "NTDS",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may attempt to access or create a copy of the Active Directory domain database in order to steal credential information, as well as obtain other information about domain members such as devices, users, and access rights. By default, the NTDS file (NTDS.dit) is located in <code>%SystemRoot%\\NTDS\\Ntds.dit</code> of a domain controller.(Citation: Wikipedia Active Directory)\n\nIn addition to looking for NTDS files on active Domain Controllers, adversaries may search for backups that conta",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003.004",
+    "name": "LSA Secrets",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries with SYSTEM access to a host may attempt to access Local Security Authority (LSA) secrets, which can contain a variety of different credential materials, such as credentials for service accounts.(Citation: Passcape LSA Secrets)(Citation: Microsoft AD Admin Tier Model)(Citation: Tilbury Windows Credentials) LSA secrets are stored in the registry at <code>HKEY_LOCAL_MACHINE\\SECURITY\\Policy\\Secrets</code>. LSA secrets can also be dumped from memory.(Citation: ired Dumping LSA Secrets)\n\n",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003.005",
+    "name": "Cached Domain Credentials",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may attempt to access cached domain credentials used to allow authentication to occur in the event a domain controller is unavailable.(Citation: Microsoft - Cached Creds)\n\nOn Windows Vista and newer, the hash format is DCC2 (Domain Cached Credentials version 2) hash, also known as MS-Cache v2 hash.(Citation: PassLib mscache) The number of default cached credentials varies and can be altered per system. This hash does not allow pass-the-hash style attacks, and instead requires [Passwo",
+    "detection": "",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003.006",
+    "name": "DCSync",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may attempt to access credentials and other sensitive information by abusing a Windows Domain Controller's application programming interface (API)(Citation: Microsoft DRSR Dec 2017) (Citation: Microsoft GetNCCChanges) (Citation: Samba DRSUAPI) (Citation: Wine API samlib.dll) to simulate the replication process from a remote domain controller using a technique called DCSync.\n\nMembers of the Administrators, Domain Admins, and Enterprise Admin groups or computer accounts on the domain c",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003.007",
+    "name": "Proc Filesystem",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may gather credentials from the proc filesystem or `/proc`. The proc filesystem is a pseudo-filesystem used as an interface to kernel data structures for Linux based systems managing virtual memory. For each process, the `/proc/<PID>/maps` file shows how memory is mapped within the process\u2019s virtual address space. And `/proc/<PID>/mem`, exposed for debugging purposes, provides access to the process\u2019s virtual address space.(Citation: Picus Labs Proc cump 2022)(Citation: baeldung Linux",
+    "detection": "",
+    "platforms": [
+      "Linux"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1003.008",
+    "name": "/etc/passwd and /etc/shadow",
+    "tactics": [
+      "credential-access"
+    ],
+    "description": "Adversaries may attempt to dump the contents of <code>/etc/passwd</code> and <code>/etc/shadow</code> to enable offline password cracking. Most modern Linux operating systems use a combination of <code>/etc/passwd</code> and <code>/etc/shadow</code> to store user account information, including password hashes in <code>/etc/shadow</code>. By default, <code>/etc/shadow</code> is only readable by the root user.(Citation: Linux Password and Shadow File Formats)\n\nLinux stores user information such as",
+    "detection": "",
+    "platforms": [
+      "Linux"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1007",
+    "name": "System Service Discovery",
+    "tactics": [
+      "discovery"
+    ],
+    "description": "Adversaries may try to gather information about registered local system services. Adversaries may obtain information about services using tools as well as OS utility commands such as <code>sc query</code>, <code>tasklist /svc</code>, <code>systemctl --type=service</code>, and <code>net start</code>. Adversaries may also gather information about schedule tasks via commands such as `schtasks` on Windows or `crontab -l` on Linux and macOS.(Citation: Elastic Security Labs GOSAR 2024)(Citation: Senti",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1008",
+    "name": "Fallback Channels",
+    "tactics": [
+      "command-and-control"
+    ],
+    "description": "Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer thresholds.",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1010",
+    "name": "Application Window Discovery",
+    "tactics": [
+      "discovery"
+    ],
+    "description": "Adversaries may attempt to get a listing of open application windows. Window listings could convey information about how the system is used.(Citation: Prevailion DarkWatchman 2021) For example, information about application windows could be used identify potential data to collect as well as identifying security tooling ([Security Software Discovery](https://attack.mitre.org/techniques/T1518/001)) to evade.(Citation: ESET Grandoreiro April 2020)\n\nAdversaries typically abuse system features for th",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1011",
+    "name": "Exfiltration Over Other Network Medium",
+    "tactics": [
+      "exfiltration"
+    ],
+    "description": "Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel. If the command and control network is a wired Internet connection, the exfiltration may occur, for example, over a WiFi connection, modem, cellular data connection, Bluetooth, or another radio frequency (RF) channel.\n\nAdversaries may choose to do this if they have sufficient access or proximity, and the connection might not be secured or defended as well as the primary Internet-connec",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1011.001",
+    "name": "Exfiltration Over Bluetooth",
+    "tactics": [
+      "exfiltration"
+    ],
+    "description": "Adversaries may attempt to exfiltrate data over Bluetooth rather than the command and control channel. If the command and control network is a wired Internet connection, an adversary may opt to exfiltrate data using a Bluetooth communication channel.\n\nAdversaries may choose to do this if they have sufficient access and proximity. Bluetooth connections might not be secured or defended as well as the primary Internet-connected channel because it is not routed through the same enterprise network.",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1012",
+    "name": "Query Registry",
+    "tactics": [
+      "discovery"
+    ],
+    "description": "Adversaries may interact with the Windows Registry to gather information about the system, configuration, and installed software.\n\nThe Registry contains a significant amount of information about the operating system, configuration, software, and security.(Citation: Wikipedia Windows Registry) Information can easily be queried using the [Reg](https://attack.mitre.org/software/S0075) utility, though other means to access the Registry exist. Some of the information may help adversaries to further t",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1016",
+    "name": "System Network Configuration Discovery",
+    "tactics": [
+      "discovery"
+    ],
+    "description": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems. Several operating system administration utilities exist that can be used to gather this information. Examples include [Arp](https://attack.mitre.org/software/S0099), [ipconfig](https://attack.mitre.org/software/S0100)/[ifconfig](https://attack.mitre.org/software/S0101), [nbtstat](https://attack.mitre.org/softwar",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS",
+      "Network Devices",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1016.001",
+    "name": "Internet Connection Discovery",
+    "tactics": [
+      "discovery"
+    ],
+    "description": "Adversaries may check for Internet connectivity on compromised systems. This may be performed during automated discovery and can be accomplished in numerous ways such as using [Ping](https://attack.mitre.org/software/S0097), <code>tracert</code>, and GET requests to websites, or performing initial speed testing to confirm bandwidth.\n\nAdversaries may use the results and responses from these requests to determine if the system is capable of communicating with their C2 servers before attempting to ",
+    "detection": "",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "ESXi"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1016.002",
+    "name": "Wi-Fi Discovery",
+    "tactics": [
+      "discovery"
+    ],
+    "description": "Adversaries may search for information about Wi-Fi networks, such as network names and passwords, on compromised systems. Adversaries may use Wi-Fi information as part of [Account Discovery](https://attack.mitre.org/techniques/T1087), [Remote System Discovery](https://attack.mitre.org/techniques/T1018), and other discovery or [Credential Access](https://attack.mitre.org/tactics/TA0006) activity to support both ongoing and future campaigns.\n\nAdversaries may collect various types of information ab",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1018",
+    "name": "Remote System Discovery",
+    "tactics": [
+      "discovery"
+    ],
+    "description": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system. Functionality could exist within remote access tools to enable this, but utilities available on the operating system could also be used such as  [Ping](https://attack.mitre.org/software/S0097), <code>net view</code> using [Net](https://attack.mitre.org/software/S0039), or, on ESXi servers, `esxcli network diag p",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS",
+      "Network Devices",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1020",
+    "name": "Automated Exfiltration",
+    "tactics": [
+      "exfiltration"
+    ],
+    "description": "Adversaries may exfiltrate data, such as sensitive documents, through the use of automated processing after being gathered during Collection.(Citation: ESET Gamaredon June 2020) \n\nWhen automated exfiltration is used, other exfiltration techniques likely apply as well to transfer the information out of the network, such as [Exfiltration Over C2 Channel](https://attack.mitre.org/techniques/T1041) and [Exfiltration Over Alternative Protocol](https://attack.mitre.org/techniques/T1048).",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Network Devices",
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1020.001",
+    "name": "Traffic Duplication",
+    "tactics": [
+      "exfiltration"
+    ],
+    "description": "Adversaries may leverage traffic mirroring in order to automate data exfiltration over compromised infrastructure. Traffic mirroring is a native feature for some devices, often used for network analysis. For example, devices may be configured to forward network traffic to one or more destinations for analysis by a network analyzer or other monitoring device. (Citation: Cisco Traffic Mirroring)(Citation: Juniper Traffic Mirroring)\n\nAdversaries may abuse traffic mirroring to mirror or redirect net",
+    "detection": "",
+    "platforms": [
+      "Network Devices",
+      "IaaS"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021.001",
+    "name": "Remote Desktop Protocol",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to log into a computer using the Remote Desktop Protocol (RDP). The adversary may then perform actions as the logged-on user.\n\nRemote desktop is a common feature in operating systems. It allows a user to log into an interactive session with a system desktop graphical user interface on a remote system. Microsoft refers to its implementation of the Remote Desktop Protocol (RDP) as Remote Desktop Services (RDS).(Citatio",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021.002",
+    "name": "SMB/Windows Admin Shares",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to interact with a remote network share using Server Message Block (SMB). The adversary may then perform actions as the logged-on user.\n\nSMB is a file, printer, and serial port sharing protocol for Windows machines on the same network or domain. Adversaries may use SMB to interact with file shares, allowing them to move laterally throughout a network. Linux and macOS implementations of SMB typically use Samba.\n\nWindo",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021.003",
+    "name": "Distributed Component Object Model",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to interact with remote machines by taking advantage of Distributed Component Object Model (DCOM). The adversary may then perform actions as the logged-on user.\n\nThe Windows Component Object Model (COM) is a component of the native Windows application programming interface (API) that enables interaction between software objects, or executable code that implements one or more interfaces. Through COM, a client object c",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021.004",
+    "name": "SSH",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to log into remote machines using Secure Shell (SSH). The adversary may then perform actions as the logged-on user.\n\nSSH is a protocol that allows authorized users to open remote shells on other computers. Many Linux and macOS versions come with SSH installed by default, although typically disabled until the user enables it. On ESXi, SSH can be enabled either directly on the host (e.g., via `vim-cmd hostsvc/enable_ss",
+    "detection": "",
+    "platforms": [
+      "ESXi",
+      "Linux",
+      "macOS"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021.005",
+    "name": "VNC",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to remotely control machines using Virtual Network Computing (VNC).  VNC is a platform-independent desktop sharing system that uses the RFB (\u201cremote framebuffer\u201d) protocol to enable users to remotely control another computer\u2019s display by relaying the screen, mouse, and keyboard inputs over the network.(Citation: The Remote Framebuffer Protocol)\n\nVNC differs from [Remote Desktop Protocol](https://attack.mitre.org/tech",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021.006",
+    "name": "Windows Remote Management",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to interact with remote systems using Windows Remote Management (WinRM). The adversary may then perform actions as the logged-on user.\n\nWinRM is the name of both a Windows service and a protocol that allows a user to interact with a remote system (e.g., run an executable, modify the Registry, modify services).(Citation: Microsoft WinRM) It may be called with the `winrm` command or by any number of programs such as Po",
+    "detection": "",
+    "platforms": [
+      "Windows"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021.007",
+    "name": "Cloud Services",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may log into accessible cloud services within a compromised environment using [Valid Accounts](https://attack.mitre.org/techniques/T1078) that are synchronized with or federated to on-premises user identities. The adversary may then perform management actions or access cloud-hosted resources as the logged-on user. \n\nMany enterprises federate centrally managed user identities to cloud services, allowing users to login with their domain credentials in order to access the cloud control ",
+    "detection": "",
+    "platforms": [
+      "IaaS",
+      "Identity Provider",
+      "Office Suite",
+      "SaaS"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1021.008",
+    "name": "Direct Cloud VM Connections",
+    "tactics": [
+      "lateral-movement"
+    ],
+    "description": "Adversaries may leverage [Valid Accounts](https://attack.mitre.org/techniques/T1078) to log directly into accessible cloud hosted compute infrastructure through cloud native methods. Many cloud providers offer interactive connections to virtual infrastructure that can be accessed through the [Cloud API](https://attack.mitre.org/techniques/T1059/009), such as Azure Serial Console(Citation: Azure Serial Console), AWS EC2 Instance Connect(Citation: EC2 Instance Connect)(Citation: lucr-3: Getting Sa",
+    "detection": "",
+    "platforms": [
+      "IaaS"
+    ],
+    "data_sources": []
+  },
+  {
+    "id": "T1025",
+    "name": "Data from Removable Media",
+    "tactics": [
+      "collection"
+    ],
+    "description": "Adversaries may search connected removable media on computers they have compromised to find files of interest. Sensitive data can be collected from any removable media (optical disk drive, USB memory, etc.) connected to the compromised system prior to Exfiltration. Interactive command shells may be in use, and common functionality within [cmd](https://attack.mitre.org/software/S0106) may be used to gather information. \n\nSome adversaries may also use [Automated Collection](https://attack.mitre.or",
+    "detection": "",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "data_sources": []
+  }
+]

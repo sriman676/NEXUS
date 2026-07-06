@@ -8,5 +8,7 @@ chroma_store/
 models/*.joblib
 models/archive/
 data/raw/cicids2017/
+data/raw/enterprise-attack.json
+data/synthetic_demo.json
 .pytest_cache/
 *.egg-info/
