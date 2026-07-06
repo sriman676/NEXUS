@@ -94,4 +94,14 @@ def build_orchestrator(settings, session_factory, llm_client, chroma_client,
         "attribution_agent": AttributionAgent(engine, llm_client, chroma_client, session_factory, settings),
         "response_agent": ResponseAgent(engine, llm_client, session_factory, settings),
     }
+    attach_p6_agents(agents, engine, llm_client, session_factory, settings)
     return Orchestrator(engine, agents, session_factory), engine, agents
+
+
+def attach_p6_agents(agents, engine, llm_client, session_factory, settings):
+    """Vuln + Twin (agents 4-5): on-demand/scheduled, not in the per-event pipeline."""
+    from agents.twin_agent import TwinAgent
+    from agents.vuln_agent import VulnAgent
+    agents["vuln_agent"] = VulnAgent(engine, llm_client, session_factory, settings)
+    agents["twin_agent"] = TwinAgent(engine, llm_client, session_factory, settings)
+    return agents

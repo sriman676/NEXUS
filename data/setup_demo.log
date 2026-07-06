@@ -1,0 +1,21 @@
+INFO:nexus.rag:wrote 40-technique subset \u2192 data/fixtures/attck_subset.json
+INFO:nexus.rag:no CERT-In advisories found (folder empty) � skipping
+INFO:nexus.rag:RAG ingest: {'attck_techniques': 697, 'certin_advisories': 0, 'source': 'attack-stix-full'}
+INFO:nexus.rag:smoke query password spray         \u2192 T1110.003
+INFO:nexus.rag:smoke query lateral movement       \u2192 T1550.003
+INFO:nexus.rag:smoke query data exfiltration      \u2192 T1052
+INFO:nexus.rag:smoke query privilege escalation   \u2192 T1068
+INFO:nexus.rag:smoke query valid accounts         \u2192 T1078.004
+INFO:nexus.cache:cache MISS 92db852af302 (1.43s)
+INFO:nexus.setup:setup_demo complete: {'rag': {'attck_techniques': 697, 'certin_advisories': 0, 'source': 'attack-stix-full'}, 'clean_events': 5250, 'attack_events': 1010, 'graph_nodes': 129, 'graph_edges': 145}
+{
+  "rag": {
+    "attck_techniques": 697,
+    "certin_advisories": 0,
+    "source": "attack-stix-full"
+  },
+  "clean_events": 5250,
+  "attack_events": 1010,
+  "graph_nodes": 129,
+  "graph_edges": 145
+}

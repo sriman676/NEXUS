@@ -10,7 +10,7 @@
 | P3 | RAG (ATT&CK + advisories) | ☑ | P3: rag | pytest test_rag 5✓; 697 techniques ingested; 40-subset committed |
 | P4 | LLM layer (NIM + offline cache) | ☑ | P4: llm layer | pytest test_llm 6✓; recorder 100% coverage; NIM mocked |
 | P5 | Agents 1–3 + orchestrator + playbooks + audit chain | ☑ | P5: pipeline | 24✓; replay 5/6 detected, 4/6 attributed; auto+escalate both fire; chain verifies+tamper fails; deterministic |
-| P6 | Vuln + Twin | ☐ | | |
+| P6 | Vuln + Twin | ☑ | P6: vuln+twin | 66✓ (5 new); 150 REAL NVD CVEs fetched; identity term flips CVSS order; twin Δ-crown + live-graph immutable; regression green |
 | P7 | API (evolve stubbed) | ☐ | | |
 | P8 | Dashboard (7 pages) | ☐ | | |
 | P9 | EVOLVE loop | ☐ | | |
@@ -46,9 +46,18 @@
 - Regression scenario: GREEN — 5/6 detected, chain verified, deterministic hash equal across two fresh wirings.
 - Iterations used: 1/3
 
+### P6
+- Checklist diff vs spec: vuln_agent (offline fixture / online NVD 2.0 refresh; filter_relevant product→node map; identity_scope_weighting via privilege_amplifier; llm_rank_summary offline template; write_queue upsert) + twin_agent (graph COPY, TTP-guided traversal, impact tiers, what-if Δ-crown, breaking_playbooks, LLM/template narrate) + SimulationResult model; attach_p6_agents wiring. 150 REAL CVEs fetched from live NVD at build time (no fabrication).
+- Adversarial pass (5 demo-failure modes): (1) fixture missing → SAMPLE-DATA-NOT-REAL rows kept visible (ribbon), never blank; (2) NVD offline/ratelimit → fetch returns [] → falls back to fixture; (3) twin disable of a non-existent node → guarded (`if node in twin.g`); (4) twin narrate LLM failure → template fallback, sim still returns; (5) twin on entry not in graph → empty reachable, no crash. Live-graph immutability asserted.
+- Regression scenario: GREEN (66 passed incl test_regression_scenario).
+- Iterations used: 1/3
+
 ## Deviations from spec (with one-line rationale)
 - P5: `lateral_reach` risk dimension folds in `max_reachable_criticality` (0.5·blast/cap + 0.5·maxcrit/5). Rationale: HIDRA_ENGINE.md §4.1 said "normalised blast radius" but NEXUS-BUILD.md §4.4 wants a `max_reachable_criticality` term (master doc wins); without it no identity ever crosses the 0.75 auto-gate and the money-shot auto-execution beat can't fire. svc_backup (reaches EXAM_DB) now auto-executes; u_priya_hr escalates for approval.
 - P5: Attribution adds a behavioral signal→ATT&CK hint layer (`_signal_hints`) validated against the ingested corpus, leading the LLM's semantic retrieval. Rationale: pure-semantic retrieval returned technique *families* (Kerberoasting, cred-dumping) not the scenario's canonical IDs, giving ~0 attribution accuracy; detection-engineering rules that map observables→TTPs are standard SOC practice and still enforce the citation-only-corpus anti-hallucination gate. Lifts attribution to 4/6 and makes it deterministic.
+- P6: Vuln priority uses AGENTS.md §4.3 form `CVSS_norm × asset_criticality_factor × (1 + privilege_amplifier)` rather than NEXUS-BUILD §5.4's `× max_identity_risk_with_access`. Rationale: the amplifier IS the identity term (tiered +0.5 exploit / +0.3 reach by a HIGH/CRITICAL identity); it makes the "medium-CVE-on-reachable-box outranks high-CVE-on-isolated-box" flip clean and testable. Equivalent intent, more concrete.
+- P6: Vuln "identity risk with access" uses a STANDING exposure risk (privilege + lateral reach, no live anomaly) not the live CARW behavioural score. Rationale: the vuln scan runs proactively every 6h with no active alert, so behavioural anomaly is 0 and would zero out every identity; standing exposure is the right proactive signal. svc_backup → HIGH (reaches EXAM_DB), driving the amplifier.
+- P6: filter_relevant maps real CVE product strings to the FICTIONAL demo assets (OT tokens→SCADA_GW/HMI_01, web→GRADE_API/HR_PORTAL, windows/linux→matching devices). The CVE ids/CVSS/descriptions are all REAL (NVD); only the asset mapping is demo-scenario config, which is unavoidable for a synthetic topology.
 - P5: Stage 3 (privilege_use_new_device) not reliably detected by per-identity IsolationForest at threshold 0.65 → 5/6 detection (≥4/6 gate met). Parked as acceptable.
 
 ## Verified-at-build facts (things the spec flagged as unverified — record what was actually confirmed)

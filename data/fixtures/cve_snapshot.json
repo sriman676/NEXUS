@@ -1,0 +1,1540 @@
+[
+  {
+    "cve_id": "CVE-1999-0428",
+    "cvss": 7.5,
+    "products": [
+      "openssl:openssl"
+    ],
+    "description": "OpenSSL and SSLeay allow remote attackers to reuse SSL sessions and bypass access controls.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-1999-1412",
+    "cvss": 5.0,
+    "products": [
+      "apache:http_server",
+      "apple:macos"
+    ],
+    "description": "A possible interaction between Apple MacOS X release 1.0 and Apache HTTP server allows remote attackers to cause a denial of service (crash) via a flood of HTTP GET requests to CGI programs, which generates a large number of processes.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2000-0505",
+    "cvss": 5.0,
+    "products": [
+      "apache:http_server",
+      "ibm:http_server"
+    ],
+    "description": "The Apache 1.3.x HTTP server for Windows platforms allows remote attackers to list directory contents by requesting a URL containing a large number of / characters.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2000-0535",
+    "cvss": 5.0,
+    "products": [
+      "freebsd:freebsd",
+      "openssl:openssl"
+    ],
+    "description": "OpenSSL 0.9.4 and OpenSSH for FreeBSD do not properly check for the existence of the /dev/random or /dev/urandom devices, which are absent on FreeBSD Alpha systems, which causes them to produce weak keys which may be more easily broken.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2000-1168",
+    "cvss": 7.5,
+    "products": [
+      "ibm:http_server"
+    ],
+    "description": "IBM HTTP Server 1.3.6 (based on Apache) allows remote attackers to cause a denial of service and possibly execute arbitrary commands via a long GET request.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2001-1141",
+    "cvss": 5.0,
+    "products": [
+      "openssl:openssl",
+      "ssleay:ssleay"
+    ],
+    "description": "The Pseudo-Random Number Generator (PRNG) in SSLeay and OpenSSL before 0.9.6b allows attackers to use the output of small PRNG requests to determine the internal state information, which could be used by attackers to predict future pseudo-random numbers.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2001-1556",
+    "cvss": 5.0,
+    "products": [
+      "apache:http_server"
+    ],
+    "description": "The log files in Apache web server contain information directly supplied by clients and does not filter or quote control characters, which could allow remote attackers to hide HTTP requests and spoof source IP addresses when logs are viewed with UNIX programs such as cat, tail, and grep.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-0240",
+    "cvss": 5.0,
+    "products": [
+      "apache:http_server"
+    ],
+    "description": "PHP, when installed with Apache and configured to search for index.php as a default web page, allows remote attackers to obtain the full pathname of the server via the HTTP OPTIONS method, which reveals the pathname in the resulting error message.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-0655",
+    "cvss": 7.5,
+    "products": [
+      "apple:mac_os_x",
+      "openssl:openssl",
+      "oracle:application_server",
+      "oracle:corporate_time_outlook_connector",
+      "oracle:http_server"
+    ],
+    "description": "OpenSSL 0.9.6d and earlier, and 0.9.7-beta2 and earlier, does not properly handle ASCII representations of integers on 64 bit platforms, which could allow attackers to cause a denial of service and possibly execute arbitrary code.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-0656",
+    "cvss": 7.5,
+    "products": [
+      "apple:mac_os_x",
+      "openssl:openssl",
+      "oracle:application_server",
+      "oracle:corporate_time_outlook_connector",
+      "oracle:http_server"
+    ],
+    "description": "Buffer overflows in OpenSSL 0.9.6d and earlier, and 0.9.7-beta2 and earlier, allow remote attackers to execute arbitrary code via (1) a large client master key in SSL2 or (2) a large session ID in SSL3.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-0657",
+    "cvss": 7.5,
+    "products": [
+      "openssl:openssl"
+    ],
+    "description": "Buffer overflow in OpenSSL 0.9.7 before 0.9.7-beta3, with Kerberos enabled, allows attackers to execute arbitrary code via a long master key.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-0659",
+    "cvss": 5.0,
+    "products": [
+      "apple:mac_os_x",
+      "openssl:openssl",
+      "oracle:application_server",
+      "oracle:corporate_time_outlook_connector",
+      "oracle:http_server"
+    ],
+    "description": "The ASN1 library in OpenSSL 0.9.6d and earlier, and 0.9.7-beta2 and earlier, allows remote attackers to cause a denial of service via invalid encodings.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-1157",
+    "cvss": 7.5,
+    "products": [
+      "mod_ssl:mod_ssl"
+    ],
+    "description": "Cross-site scripting vulnerability in the mod_ssl Apache module 2.8.9 and earlier, when UseCanonicalName is off and wildcard DNS is enabled, allows remote attackers to execute script as other web site visitors, via the server name in an HTTPS response on the SSL port, which is used in a self-referen",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-1568",
+    "cvss": 5.0,
+    "products": [
+      "openssl:openssl"
+    ],
+    "description": "OpenSSL 0.9.6e uses assertions when detecting buffer overflow attacks instead of less severe mechanisms, which allows remote attackers to cause a denial of service (crash) via certain messages that cause OpenSSL to abort from a failed assertion, as demonstrated using SSLv2 CLIENT_MASTER_KEY messages",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-1793",
+    "cvss": 5.0,
+    "products": [
+      "hp:virtualvault",
+      "hp:vvos"
+    ],
+    "description": "HTTP Server mod_ssl module running on HP-UX 11.04 with Virtualvault OS (VVOS) 4.5 through 4.6 closes the connection when the Apache server times out during an SSL request, which may allow attackers to cause a denial of service.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2002-2007",
+    "cvss": 5.0,
+    "products": [
+      "apache:tomcat"
+    ],
+    "description": "The default installations of Apache Tomcat 3.2.3 and 3.2.4 allows remote attackers to obtain sensitive system information such as directory listings and web root path, via erroneous HTTP requests for Java Server Pages (JSP) in the (1) test/jsp, (2) samples/jsp and (3) examples/jsp directories, or th",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0078",
+    "cvss": 5.0,
+    "products": [
+      "freebsd:freebsd",
+      "openbsd:openbsd",
+      "openssl:openssl"
+    ],
+    "description": "ssl3_get_record in s3_pkt.c for OpenSSL before 0.9.7a and 0.9.6 before 0.9.6i does not perform a MAC computation if an incorrect block cipher padding is used, which causes an information leak (timing discrepancy) that may make it easier to launch cryptographic attacks that rely on distinguishing bet",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0131",
+    "cvss": 7.5,
+    "products": [
+      "openssl:openssl"
+    ],
+    "description": "The SSL and TLS components for OpenSSL 0.9.6i and earlier, 0.9.7, and 0.9.7a allow remote attackers to perform an unauthorized RSA private key operation via a modified Bleichenbacher attack that uses a large number of SSL or TLS connections using PKCS #1 v1.5 padding that cause OpenSSL to leak infor",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0147",
+    "cvss": 5.0,
+    "products": [
+      "openpkg:openpkg",
+      "openssl:openssl",
+      "stunnel:stunnel"
+    ],
+    "description": "OpenSSL does not use RSA blinding by default, which allows local and remote attackers to obtain the server's private key by determining factors using timing differences on (1) the number of extra reductions during Montgomery reduction, and (2) the use of different integer multiplication algorithms (",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0249",
+    "cvss": 7.5,
+    "products": [
+      "php:php"
+    ],
+    "description": "PHP treats unknown methods such as \"PoSt\" as a GET request, which could allow attackers to intended access restrictions if PHP is running on a server that passes on all methods, such as Apache httpd 2.0, as demonstrated using a Limit directive.  NOTE: this issue has been disputed by the Apache secur",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0533",
+    "cvss": 7.5,
+    "products": [
+      "microsoft:netmeeting",
+      "microsoft:windows_2000",
+      "microsoft:windows_2003_server",
+      "microsoft:windows_98",
+      "microsoft:windows_me",
+      "microsoft:windows_nt"
+    ],
+    "description": "Stack-based buffer overflow in certain Active Directory service functions in LSASRV.DLL of the Local Security Authority Subsystem Service (LSASS) in Microsoft Windows NT 4.0 SP6a, 2000 SP2 through SP4, XP SP1, Server 2003, NetMeeting, Windows 98, and Windows ME, allows remote attackers to execute ar",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0543",
+    "cvss": 5.0,
+    "products": [
+      "openssl:openssl"
+    ],
+    "description": "Integer overflow in OpenSSL 0.9.6 and 0.9.7 allows remote attackers to cause a denial of service (crash) via an SSL client certificate with certain ASN.1 tag values.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0544",
+    "cvss": 5.0,
+    "products": [
+      "openssl:openssl"
+    ],
+    "description": "OpenSSL 0.9.6 and 0.9.7 does not properly track the number of characters in certain ASN.1 inputs, which allows remote attackers to cause a denial of service (crash) via an SSL client certificate that causes OpenSSL to read past the end of a buffer when the long form is used.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0545",
+    "cvss": 9.8,
+    "products": [
+      "openssl:openssl"
+    ],
+    "description": "Double free vulnerability in OpenSSL 0.9.7 allows remote attackers to cause a denial of service (crash) and possibly execute arbitrary code via an SSL client certificate with a certain invalid ASN.1 encoding.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-0851",
+    "cvss": 5.0,
+    "products": [
+      "cisco:css11000_content_services_switch",
+      "cisco:ios",
+      "cisco:pix_firewall",
+      "cisco:pix_firewall_software",
+      "openssl:openssl"
+    ],
+    "description": "OpenSSL 0.9.6k allows remote attackers to cause a denial of service (crash via large recursion) via malformed ASN.1 sequences.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-1307",
+    "cvss": 4.3,
+    "products": [
+      "apache:http_server"
+    ],
+    "description": "The mod_php module for the Apache HTTP Server allows local users with write access to PHP scripts to send signals to the server's process group and use the server's file descriptors, as demonstrated by sending a STOP signal, then intercepting incoming connections on the server's TCP port.  NOTE: the",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2003-1418",
+    "cvss": 4.3,
+    "products": [
+      "apache:http_server"
+    ],
+    "description": "Apache HTTP Server 1.3.22 through 1.3.27 on OpenBSD allows remote attackers to obtain sensitive information via (1) the ETag header, which reveals the inode number, or (2) multipart MIME boundary, which reveals child process IDs (PID).",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-0079",
+    "cvss": 7.5,
+    "products": [
+      "4d:webstar",
+      "apple:mac_os_x",
+      "apple:mac_os_x_server",
+      "avaya:converged_communications_server",
+      "avaya:intuity_audix",
+      "avaya:s8300"
+    ],
+    "description": "The do_change_cipher_spec function in OpenSSL 0.9.6c to 0.9.6k, and 0.9.7a to 0.9.7c, allows remote attackers to cause a denial of service (crash) via a crafted SSL/TLS handshake that triggers a null dereference.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-0081",
+    "cvss": 5.0,
+    "products": [
+      "4d:webstar",
+      "apple:mac_os_x",
+      "apple:mac_os_x_server",
+      "avaya:converged_communications_server",
+      "avaya:intuity_audix",
+      "avaya:s8300"
+    ],
+    "description": "OpenSSL 0.9.6 before 0.9.6d does not properly handle unknown message types, which allows remote attackers to cause a denial of service (infinite loop), as demonstrated using the Codenomicon TLS Test Tool.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-0112",
+    "cvss": 5.0,
+    "products": [
+      "4d:webstar",
+      "apple:mac_os_x",
+      "apple:mac_os_x_server",
+      "avaya:converged_communications_server",
+      "avaya:intuity_audix",
+      "avaya:s8300"
+    ],
+    "description": "The SSL/TLS handshaking code in OpenSSL 0.9.7a, 0.9.7b, and 0.9.7c, when using Kerberos ciphersuites, does not properly check the length of Kerberos tickets during a handshake, which allows remote attackers to cause a denial of service (crash) via a crafted SSL/TLS handshake that causes an out-of-bo",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-0113",
+    "cvss": 5.0,
+    "products": [
+      "apache:http_server"
+    ],
+    "description": "Memory leak in ssl_engine_io.c for mod_ssl in Apache 2 before 2.0.49 allows remote attackers to cause a denial of service (memory consumption) via plain HTTP requests to the SSL port of an SSL-enabled server.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-0607",
+    "cvss": 10.0,
+    "products": [
+      "ipsec-tools:ipsec-tools",
+      "kame:racoon",
+      "redhat:enterprise_linux",
+      "redhat:enterprise_linux_desktop"
+    ],
+    "description": "The eay_check_x509cert function in KAME Racoon successfully verifies certificates even when OpenSSL validation fails, which could allow remote attackers to bypass authentication.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-0646",
+    "cvss": 10.0,
+    "products": [
+      "macromedia:coldfusion",
+      "macromedia:jrun"
+    ],
+    "description": "Buffer overflow in the WriteToLog function for JRun 3.0 through 4.0 web server connectors, such as (1) mod_jrun and (2) mod_jrun20 for Apache, with verbose logging enabled, allows remote attackers to execute arbitrary code via a long HTTP header Content-Type field or other fields.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-0975",
+    "cvss": 2.1,
+    "products": [
+      "gentoo:linux",
+      "mandrakesoft:mandrake_linux",
+      "mandrakesoft:mandrake_linux_corporate_server",
+      "mandrakesoft:mandrake_multi_network_firewall",
+      "openssl:openssl"
+    ],
+    "description": "The der_chop script in the openssl package in Trustix Secure Linux 1.5 through 2.1 and other operating systems allows local users to overwrite files via a symlink attack on temporary files.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-2115",
+    "cvss": 6.8,
+    "products": [
+      "oracle:http_server"
+    ],
+    "description": "Multiple cross-site scripting (XSS) vulnerabilities in Oracle HTTP Server 1.3.22, based on Apache, allow remote attackers to execute arbitrary script as other users via the (1) action, (2) username, or (3) password parameters in an isqlplus request.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-2343",
+    "cvss": 7.2,
+    "products": [
+      "apache:http_server"
+    ],
+    "description": "Apache HTTP Server 2.0.47 and earlier allows local users to bypass .htaccess file restrictions, as specified in httpd.conf with directives such as Deny From All, by using an ErrorDocument directive. NOTE: the vendor has disputed this issue, since the .htaccess mechanism is only intended to restrict ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2004-2662",
+    "cvss": 5.0,
+    "products": [
+      "soft3304:04webserver"
+    ],
+    "description": "Soft3304 04WebServer before 1.41 allows remote attackers to cause a denial of service (resource consumption or crash) via certain data related to OpenSSL, which causes a thread to terminate but continue to hold resources.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-0545",
+    "cvss": 7.2,
+    "products": [
+      "microsoft:windows_2000",
+      "microsoft:windows_xp"
+    ],
+    "description": "Microsoft Windows XP Pro SP2 and Windows 2000 Server SP4 running Active Directory allow local users to bypass group policies that restrict access to hidden drives by using the browse feature in Office 10 applications such as Word or Excel, or using a flash drive.  NOTE: this issue has been disputed ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-1247",
+    "cvss": 5.0,
+    "products": [
+      "novell:nsure_audit"
+    ],
+    "description": "webadmin.exe in Novell Nsure Audit 1.0.1 allows remote attackers to cause a denial of service via malformed ASN.1 packets in corrupt client certificates to an SSL server, as demonstrated using an exploit for the OpenSSL ASN.1 parsing vulnerability.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-1730",
+    "cvss": 9.3,
+    "products": [
+      "novell:imanager"
+    ],
+    "description": "Multiple vulnerabilities in the OpenSSL ASN.1 parser, as used in Novell iManager 2.0.2, allows remote attackers to cause a denial of service (NULL pointer dereference) via crafted packets, as demonstrated by \"OpenSSL ASN.1 brute forcer.\"  NOTE: this issue might overlap CVE-2004-0079, CVE-2004-0081, ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-2088",
+    "cvss": 4.3,
+    "products": [
+      "apache:http_server",
+      "debian:debian_linux"
+    ],
+    "description": "The Apache HTTP server before 1.3.34, and 2.0.x before 2.0.55, when acting as an HTTP proxy, allows remote attackers to poison the web cache, bypass web application firewall protection, and conduct XSS attacks via an HTTP request with both a \"Transfer-Encoding: chunked\" header and a Content-Length h",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-2531",
+    "cvss": 5.0,
+    "products": [
+      "openvpn:openvpn"
+    ],
+    "description": "OpenVPN before 2.0.1, when running with \"verb 0\" and without TLS authentication, does not properly flush the OpenSSL error queue when a client fails certificate authentication to the server and causes the error to be processed by the wrong client, which allows remote attackers to cause a denial of s",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-2532",
+    "cvss": 5.0,
+    "products": [
+      "openvpn:openvpn"
+    ],
+    "description": "OpenVPN before 2.0.1 does not properly flush the OpenSSL error queue when a packet can not be decrypted by the server, which allows remote authenticated attackers to cause a denial of service (client disconnection) via a large number of packets that can not be decrypted.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-2946",
+    "cvss": 7.5,
+    "products": [
+      "canonical:ubuntu_linux",
+      "openssl:openssl"
+    ],
+    "description": "The default configuration on OpenSSL before 0.9.8 uses MD5 for creating message digests instead of a more cryptographically strong algorithm, which makes it easier for remote attackers to forge certificates with a valid certificate authority signature.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-2969",
+    "cvss": 5.0,
+    "products": [
+      "openssl:openssl"
+    ],
+    "description": "The SSL/TLS server implementation in OpenSSL 0.9.7 before 0.9.7h and 0.9.8 before 0.9.8a, when using the SSL_OP_MSIE_SSLV2_RSA_PADDING option, disables a verification step that is required for preventing protocol version rollback attacks, which allows remote attackers to force a client and server to",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-2995",
+    "cvss": 3.6,
+    "products": [
+      "bacula:bacula"
+    ],
+    "description": "bacula 1.36.3 and earlier allows local users to modify or read sensitive files via symlink attacks on (1) the temporary file used by autoconf/randpass when openssl is not available, or (2) the mtx.[PID] temporary file in mtx-changer.in.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-3169",
+    "cvss": 5.0,
+    "products": [
+      "microsoft:windows_2000"
+    ],
+    "description": "Microsoft Windows 2000 before Update Rollup 1 for SP4, when the \"audit directory service access\" policy is enabled, does not record a 565 event message for File Delete Child operations on an Active Directory object in the security event log, which could allow attackers to conduct unauthorized activi",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-3630",
+    "cvss": 5.0,
+    "products": [
+      "redhat:fedora_core"
+    ],
+    "description": "Fedora Directory Server before 10 allows remote attackers to obtain sensitive information, such as the password from adm.conf via an IFRAME element, probably involving an Apache httpd.conf configuration that orders \"allow\" directives before \"deny\" directives.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2005-4814",
+    "cvss": 7.5,
+    "products": [
+      "middlebury_college:segue_cms"
+    ],
+    "description": "Unrestricted file upload vulnerability in Segue CMS before 1.3.6, when the Apache HTTP Server handles .phtml files with the PHP interpreter, allows remote attackers to upload and execute arbitrary PHP code by placing .phtml files in the userfiles/ directory.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-1599",
+    "cvss": 7.5,
+    "products": [
+      "v-creator.com:v-creator"
+    ],
+    "description": "Unspecified vulnerability in VCEngine.php in v-creator before 1.3-pre3, when the VC_CRYPTO_METHOD option is OPENSSL, allows remote attackers to execute arbitrary commands, possibly due to problems in the (1) encrypt and (2) decrypt functions.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-2330",
+    "cvss": 6.4,
+    "products": [
+      "php_fusion:php_fusion"
+    ],
+    "description": "PHP-Fusion 6.00.306 and earlier, running under Apache HTTP Server 1.3.27 and PHP 4.3.3, allows remote authenticated users to upload files of arbitrary types using a filename that contains two or more extensions that ends in an assumed-valid extension such as .gif, which bypasses the validation, as d",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-3419",
+    "cvss": 5.0,
+    "products": [
+      "tor:tor"
+    ],
+    "description": "Tor before 0.1.1.20 uses OpenSSL pseudo-random bytes (RAND_pseudo_bytes) instead of cryptographically strong RAND_bytes, and seeds the entropy value at start-up with 160-bit chunks without reseeding, which makes it easier for attackers to conduct brute force guessing attacks.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-3918",
+    "cvss": 4.3,
+    "products": [
+      "apache:http_server",
+      "canonical:ubuntu_linux",
+      "debian:debian_linux",
+      "redhat:enterprise_linux_server",
+      "redhat:enterprise_linux_workstation"
+    ],
+    "description": "http_protocol.c in (1) IBM HTTP Server 6.0 before 6.0.2.13 and 6.1 before 6.1.0.1, and (2) Apache HTTP Server 1.3 before 1.3.35, 2.0 before 2.0.58, and 2.2 before 2.2.2, does not sanitize the Expect header from an HTTP request when it is reflected back in an error message, which might allow cross-si",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-4004",
+    "cvss": 6.4,
+    "products": [
+      "vbportal:vbportal"
+    ],
+    "description": "Directory traversal vulnerability in index.php in vbPortal 3.0.2 through 3.6.0 Beta 1, when magic_quotes_gpc is disabled, allows remote attackers to include and execute arbitrary local files via directory traversal sequences in the bbvbplang cookie, as demonstrated by injecting PHP sequences into an",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-4191",
+    "cvss": 5.1,
+    "products": [
+      "xmb_software:extreme_message_board"
+    ],
+    "description": "Directory traversal vulnerability in memcp.php in XMB (Extreme Message Board) 1.9.6 and earlier allows remote attackers to include and execute arbitrary local files via directory traversal sequences in the langfilenew parameter, as demonstrated by injecting PHP sequences into an Apache HTTP Server l",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-4558",
+    "cvss": 7.5,
+    "products": [
+      "deluxebb:deluxebb"
+    ],
+    "description": "DeluxeBB 1.06 and earlier, when run on the Apache HTTP Server with the mod_mime module, allows remote attackers to execute arbitrary PHP code by uploading files with double extensions via the fileupload parameter in a newthread action in newpost.php.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-4625",
+    "cvss": 3.6,
+    "products": [
+      "php:php"
+    ],
+    "description": "PHP 4.x up to 4.4.4 and PHP 5 up to 5.1.6 allows local users to bypass certain Apache HTTP Server httpd.conf options, such as safe_mode and open_basedir, via the ini_restore function, which resets the values to their php.ini (Master Value) defaults.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-4636",
+    "cvss": 7.5,
+    "products": [
+      "szewo:phpcommander"
+    ],
+    "description": "Directory traversal vulnerability in SZEWO PhpCommander 3.0 and earlier allows remote attackers to include and execute arbitrary local files via directory traversal sequences in the Directory parameter, as demonstrated by parameter values naming Apache HTTP Server log files that apparently contain P",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-5263",
+    "cvss": 7.5,
+    "products": [
+      "phpmyagenda:phpmyagenda"
+    ],
+    "description": "Directory traversal vulnerability in templates/header.php3 in phpMyAgenda 3.1 and earlier allows remote attackers to include and execute arbitrary local files via a .. (dot dot) in the language parameter, as demonstrated by a parameter value naming an Apache HTTP Server log file that apparently cont",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-5733",
+    "cvss": 7.5,
+    "products": [
+      "postnuke_software_foundation:postnuke"
+    ],
+    "description": "Directory traversal vulnerability in error.php in PostNuke 0.763 and earlier allows remote attackers to include and execute arbitrary local files via a .. (dot dot) in the PNSVlang (PNSV lang) cookie, as demonstrated by injecting PHP sequences into an Apache HTTP Server log file, which is then inclu",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-5894",
+    "cvss": 6.8,
+    "products": [
+      "rama_cms:rama_cms"
+    ],
+    "description": "Directory traversal vulnerability in lang.php in Rama CMS 0.68 and earlier, when register_globals is enabled, allows remote attackers to include and execute arbitrary local files via a .. (dot dot) in the lang cookie, as demonstrated by injecting PHP sequences into an Apache HTTP Server log file, wh",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-6047",
+    "cvss": 5.8,
+    "products": [
+      "etomite:etomite"
+    ],
+    "description": "Directory traversal vulnerability in manager/index.php in Etomite 0.6.1.2 allows remote authenticated administrators to include and execute arbitrary local files via a .. (dot dot) in the f parameter, as demonstrated by injecting PHP sequences into an Apache HTTP Server log file, which is then inclu",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2006-6390",
+    "cvss": 6.8,
+    "products": [
+      "open_solution:quick.cart"
+    ],
+    "description": "Multiple directory traversal vulnerabilities in Open Solution Quick.Cart 2.0, when register_globals is enabled and magic_quotes_gpc is disabled, allow remote attackers to include and execute arbitrary local files via a .. (dot dot) in the config[db_type] parameter to (1) categories.php, (2) couriers",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2007-0040",
+    "cvss": 10.0,
+    "products": [
+      "microsoft:windows_2000",
+      "microsoft:windows_2003_server"
+    ],
+    "description": "The LDAP service in Windows Active Directory in Microsoft Windows 2000 Server SP4, Server 2003 SP1 and SP2, Server 2003 x64 Edition and SP2, and Server 2003 for Itanium-based Systems SP1 and SP2 allows remote attackers to execute arbitrary code via a crafted LDAP request with an unspecified number o",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2007-2999",
+    "cvss": 1.8,
+    "products": [
+      "microsoft:windows_2003_server"
+    ],
+    "description": "Microsoft Windows Server 2003, when time restrictions are in effect for user accounts, generates different error messages for failed login attempts with a valid user name than for those with an invalid user name, which allows context-dependent attackers to determine valid Active Directory account na",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2007-3028",
+    "cvss": 5.0,
+    "products": [
+      "microsoft:windows_2000"
+    ],
+    "description": "The LDAP service in Windows Active Directory in Microsoft Windows 2000 Server SP4 does not properly check \"the number of convertible attributes\", which allows remote attackers to cause a denial of service (service unavailability) via a crafted LDAP request, related to \"client sent LDAP request logic",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2007-4890",
+    "cvss": 5.8,
+    "products": [
+      "microsoft:visual_studio"
+    ],
+    "description": "Absolute directory traversal vulnerability in a certain ActiveX control in the VB To VSI Support Library (VBTOVSI.DLL) 1.0.0.0 in Microsoft Visual Studio 6.0 allows remote attackers to create or overwrite arbitrary files via a full pathname in the argument to the SaveAs method.  NOTE: contents can b",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2008-0088",
+    "cvss": 6.8,
+    "products": [
+      "microsoft:windows_2000",
+      "microsoft:windows_2003_server",
+      "microsoft:windows_xp"
+    ],
+    "description": "Unspecified vulnerability in Active Directory on Microsoft Windows 2000 and Windows Server 2003, and Active Directory Application Mode (ADAM) on XP and Server 2003, allows remote attackers to cause a denial of service (hang and restart) via a crafted LDAP request.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2008-0176",
+    "cvss": 10.0,
+    "products": [
+      "ge_fanuc:cimplicity"
+    ],
+    "description": "Heap-based buffer overflow in w32rtr.exe in GE Fanuc CIMPLICITY HMI SCADA system 7.0 before 7.0 SIM 9, and earlier versions before 6.1 SP6 Hot fix - 010708_162517_6106, allow remote attackers to execute arbitrary code via unknown vectors.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2008-1445",
+    "cvss": 7.1,
+    "products": [
+      "microsoft:windows-nt",
+      "microsoft:windows_2003_server",
+      "microsoft:windows_xp"
+    ],
+    "description": "Active Directory on Microsoft Windows 2000 Server SP4, XP Professional SP2 and SP3, Server 2003 SP1 and SP2, and Server 2008 allows remote authenticated users to cause a denial of service (system hang or reboot) via a crafted LDAP request.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2008-4023",
+    "cvss": 10.0,
+    "products": [
+      "microsoft:windows_2000"
+    ],
+    "description": "Active Directory in Microsoft Windows 2000 SP4 does not properly allocate memory for (1) LDAP and (2) LDAPS requests, which allows remote attackers to execute arbitrary code via a crafted request, aka \"Active Directory Overflow Vulnerability.\"",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2008-5112",
+    "cvss": 5.0,
+    "products": [
+      "microsoft:windows",
+      "microsoft:windows_2000"
+    ],
+    "description": "The LDAP server in Active Directory in Microsoft Windows 2000 SP4 and Server 2003 SP1 and SP2 responds differently to a failed bind attempt depending on whether the user account exists and is permitted to login, which allows remote attackers to enumerate valid usernames via a series of LDAP bind req",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2009-1138",
+    "cvss": 10.0,
+    "products": [
+      "microsoft:windows_2000"
+    ],
+    "description": "The LDAP service in Active Directory on Microsoft Windows 2000 SP4 does not properly free memory for LDAP and LDAPS requests, which allows remote attackers to execute arbitrary code via a request that uses hexadecimal encoding, whose associated memory is not released, related to a \"DN AttributeValue",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2009-1139",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:adam",
+      "microsoft:windows_2000",
+      "microsoft:windows_server_2003",
+      "microsoft:windows_xp"
+    ],
+    "description": "Memory leak in the LDAP service in Active Directory on Microsoft Windows 2000 SP4 and Server 2003 SP2, and Active Directory Application Mode (ADAM) on Windows XP SP2 and SP3 and Server 2003 SP2, allows remote attackers to cause a denial of service (memory consumption and service outage) via (1) LDAP",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2009-1928",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows_2000",
+      "microsoft:windows_2003_server",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_vista",
+      "microsoft:windows_xp"
+    ],
+    "description": "Stack consumption vulnerability in the LDAP service in Active Directory on Microsoft Windows 2000 SP4, Server 2003 SP2, and Server 2008 Gold and SP2; Active Directory Application Mode (ADAM) on Windows XP SP2 and SP3 and Server 2003 SP2; and Active Directory Lightweight Directory Service (AD LDS) on",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2009-2508",
+    "cvss": 6.9,
+    "products": [
+      "microsoft:windows_server_2003",
+      "microsoft:windows_server_2008"
+    ],
+    "description": "The single sign-on implementation in Active Directory Federation Services (ADFS) in Microsoft Windows Server 2003 SP2 and Server 2008 Gold and SP2 does not properly remove credentials at the end of a network session, which allows physically proximate attackers to obtain the credentials of a previous",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2009-2509",
+    "cvss": 9.0,
+    "products": [
+      "microsoft:windows_server_2003",
+      "microsoft:windows_server_2008"
+    ],
+    "description": "Active Directory Federation Services (ADFS) in Microsoft Windows Server 2003 SP2 and Server 2008 Gold and SP2 does not properly validate headers in HTTP requests, which allows remote authenticated users to execute arbitrary code via a crafted request to an IIS web server, aka \"Remote Code Execution ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2010-0820",
+    "cvss": 8.8,
+    "products": [
+      "microsoft:windows_7",
+      "microsoft:windows_server_2003",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_vista",
+      "microsoft:windows_xp"
+    ],
+    "description": "Heap-based buffer overflow in the Local Security Authority Subsystem Service (LSASS), as used in Active Directory in Microsoft Windows Server 2003 SP2 and Windows Server 2008 Gold, SP2, and R2; Active Directory Application Mode (ADAM) in Windows XP SP2 and SP3 and Windows Server 2003 SP2; and Active",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2010-1886",
+    "cvss": 6.8,
+    "products": [
+      "microsoft:windows_2003_server",
+      "microsoft:windows_7",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_vista",
+      "microsoft:windows_xp"
+    ],
+    "description": "Microsoft Windows XP SP2 and SP3, Windows Server 2003 SP2, Windows Vista SP1 and SP2, Windows Server 2008 SP2 and R2, and Windows 7 allow local users to gain privileges by leveraging access to a process with NetworkService credentials, as demonstrated by TAPI Server, SQL Server, and IIS processes, a",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2010-2568",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows_7",
+      "microsoft:windows_server_2003",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_vista",
+      "microsoft:windows_xp"
+    ],
+    "description": "Windows Shell in Microsoft Windows XP SP3, Server 2003 SP2, Vista SP1 and SP2, Server 2008 SP2 and R2, and Windows 7 allows local users or remote attackers to execute arbitrary code via a crafted (1) .LNK or (2) .PIF shortcut file, which is not properly handled during icon display in Windows Explore",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2010-2772",
+    "cvss": 7.8,
+    "products": [
+      "siemens:simatic_pcs_7",
+      "siemens:simatic_wincc"
+    ],
+    "description": "Siemens Simatic WinCC and PCS 7 SCADA system uses a hard-coded password, which allows local users to access a back-end database and gain privileges, as demonstrated in the wild in July 2010 by the Stuxnet worm, a different vulnerability than CVE-2010-2568.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2010-4740",
+    "cvss": 9.3,
+    "products": [
+      "scadaengine:bacnet_opc_client"
+    ],
+    "description": "Stack-based buffer overflow in WTclient.dll in SCADA Engine BACnet OPC Client before 1.0.25 allows user-assisted remote attackers to execute arbitrary code via a crafted .csv file, related to a status log message.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-0040",
+    "cvss": 5.0,
+    "products": [
+      "microsoft:windows_2003_server"
+    ],
+    "description": "The server in Microsoft Active Directory on Windows Server 2003 SP2 does not properly handle an update request for a service principal name (SPN), which allows remote attackers to cause a denial of service (authentication downgrade or outage) via a crafted request that triggers name collisions, aka ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-0654",
+    "cvss": 10.0,
+    "products": [
+      "microsoft:windows_2003_server",
+      "microsoft:windows_server_2003"
+    ],
+    "description": "Integer underflow in the BowserWriteErrorLogEntry function in the Common Internet File System (CIFS) browser service in Mrxsmb.sys or bowser.sys in Active Directory in Microsoft Windows XP SP2 and SP3, Windows Server 2003 SP2, Windows Vista SP1 and SP2, Windows Server 2008 Gold, SP2, R2, and R2 SP1,",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-1247",
+    "cvss": 9.3,
+    "products": [
+      "microsoft:windows_2003_server",
+      "microsoft:windows_7",
+      "microsoft:windows_server_2003",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_vista",
+      "microsoft:windows_xp"
+    ],
+    "description": "Untrusted search path vulnerability in the Microsoft Active Accessibility component in Microsoft Windows XP SP2 and SP3, Windows Server 2003 SP2, Windows Vista SP2, Windows Server 2008 SP2, R2, and R2 SP1, and Windows 7 Gold and SP1 allows local users to gain privileges via a Trojan horse DLL in the",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-1264",
+    "cvss": 4.3,
+    "products": [
+      "microsoft:windows_2003_server",
+      "microsoft:windows_server_2003",
+      "microsoft:windows_server_2008"
+    ],
+    "description": "Cross-site scripting (XSS) vulnerability in Active Directory Certificate Services Web Enrollment in Microsoft Windows Server 2003 SP2 and Server 2008 Gold, SP2, R2, and R2 SP1 allows remote attackers to inject arbitrary web script or HTML via an unspecified parameter, aka \"Active Directory Certifica",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-1565",
+    "cvss": 10.0,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Directory traversal vulnerability in IGSSdataServer.exe 9.00.00.11063 and earlier in 7-Technologies Interactive Graphical SCADA System (IGSS) allows remote attackers to (1) read (opcode 0x3) or (2) create or write (opcode 0x2) arbitrary files via ..\\ (dot dot backslash) sequences to TCP port 12401.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-1566",
+    "cvss": 10.0,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Directory traversal vulnerability in dc.exe 9.00.00.11059 and earlier in 7-Technologies Interactive Graphical SCADA System (IGSS) allows remote attackers to execute arbitrary programs via ..\\ (dot dot backslash) sequences in opcodes (1) 0xa and (2) 0x17 to TCP port 12397.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-1567",
+    "cvss": 10.0,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Multiple stack-based buffer overflows in IGSSdataServer.exe 9.00.00.11063 and earlier in 7-Technologies Interactive Graphical SCADA System (IGSS) allow remote attackers to cause a denial of service (crash) and possibly execute arbitrary code via crafted (1) ListAll, (2) Write File, (3) ReadFile, (4)",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-1568",
+    "cvss": 10.0,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Format string vulnerability in the logText function in shmemmgr9.dll in IGSSdataServer.exe 9.00.00.11074, and 9.00.00.11063 and earlier, in 7-Technologies Interactive Graphical SCADA System (IGSS) allows remote attackers to cause a denial of service and possibly execute arbitrary code, as demonstrat",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-2014",
+    "cvss": 9.0,
+    "products": [
+      "microsoft:windows_7",
+      "microsoft:windows_server_2003",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_vista",
+      "microsoft:windows_xp"
+    ],
+    "description": "The LDAP over SSL (aka LDAPS) implementation in Active Directory, Active Directory Application Mode (ADAM), and Active Directory Lightweight Directory Service (AD LDS) in Microsoft Windows XP SP2 and SP3, Windows Server 2003 SP2, Windows Vista SP2, Windows Server 2008 SP2, R2, and R2 SP1, and Window",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-2214",
+    "cvss": 10.0,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Unspecified vulnerability in the Open Database Connectivity (ODBC) component in 7T Interactive Graphical SCADA System (IGSS) before 9.0.0.11143 allows remote attackers to execute arbitrary code via a crafted packet to TCP port 20222, which triggers memory corruption related to an \"invalid structure ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-2959",
+    "cvss": 10.0,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Stack-based buffer overflow in the Open Database Connectivity (ODBC) service (Odbcixv9se.exe) in 7-Technologies Interactive Graphical SCADA System (IGSS) 9 and earlier allows remote attackers to cause a denial of service (crash) and possibly execute arbitrary code via a crafted packet to TCP port 22",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-3322",
+    "cvss": 10.0,
+    "products": [
+      "scadatec:procyon_scada"
+    ],
+    "description": "Core Server HMI Service (Coreservice.exe) in Scadatec Limited Procyon SCADA 1.06, and other versions before 1.14, allows remote attackers to cause a denial of service (crash) and possibly execute arbitrary code via a long password to the Telnet (TCP/23) port, which triggers an out-of-bounds read or ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-3406",
+    "cvss": 8.8,
+    "products": [
+      "microsoft:windows_7",
+      "microsoft:windows_server_2003",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_vista",
+      "microsoft:windows_xp"
+    ],
+    "description": "Buffer overflow in Active Directory, Active Directory Application Mode (ADAM), and Active Directory Lightweight Directory Service (AD LDS) in Microsoft Windows XP SP2 and SP3, Windows Server 2003 SP2, Windows Vista SP2, Windows Server 2008 SP2, R2, and R2 SP1, and Windows 7 Gold and SP1 allows remot",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-3490",
+    "cvss": 10.0,
+    "products": [
+      "measuresoft:scadapro"
+    ],
+    "description": "Multiple stack-based buffer overflows in service.exe in Measuresoft ScadaPro 4.0.0 and earlier allow remote attackers to cause a denial of service (crash) and possibly execute arbitrary code via a long command to port 11234, as demonstrated with the TF command.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-3495",
+    "cvss": 10.0,
+    "products": [
+      "measuresoft:scadapro"
+    ],
+    "description": "Multiple directory traversal vulnerabilities in service.exe in Measuresoft ScadaPro 4.0.0 and earlier allow remote attackers to read, modify, or delete arbitrary files via the (1) RF, (2) wF, (3) UF, or (4) NF command.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-3496",
+    "cvss": 10.0,
+    "products": [
+      "measuresoft:scadapro"
+    ],
+    "description": "service.exe in Measuresoft ScadaPro 4.0.0 and earlier allows remote attackers to execute arbitrary commands via shell metacharacters in the (1) BF, (2) OF, or (3) EF command.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-3497",
+    "cvss": 10.0,
+    "products": [
+      "measuresoft:scadapro"
+    ],
+    "description": "service.exe in Measuresoft ScadaPro 4.0.0 and earlier allows remote attackers to execute arbitrary DLL functions via the XF function, possibly related to an insecure exposed method.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-4050",
+    "cvss": 5.0,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Buffer overflow in 7-Technologies (7T) Interactive Graphical SCADA System (IGSS) 9.0.0.11200 allows remote attackers to cause a denial of service via a crafted packet to TCP port 12401.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-4053",
+    "cvss": 9.3,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Untrusted search path vulnerability in 7-Technologies (7T) Interactive Graphical SCADA System (IGSS) before 9.0.0.11291 allows local users to gain privileges via a Trojan horse DLL in the current working directory.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-4535",
+    "cvss": 6.8,
+    "products": [
+      "craig_peterson:turbopower_abbrevia",
+      "scadatec:modbustagserver",
+      "scadatec:scadaphone"
+    ],
+    "description": "Buffer overflow in TurboPower Abbrevia before 4.0, as used in ScadaTEC ScadaPhone 5.3.11.1230 and earlier, ScadaTEC ModbusTagServer 4.1.1.81 and earlier, and other products, allows remote attackers to cause a denial of service (application crash) or possibly execute arbitrary code via a crafted ZIP ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-4537",
+    "cvss": 7.5,
+    "products": [
+      "7t:igss"
+    ],
+    "description": "Multiple buffer overflows in 7-Technologies (7T) Interactive Graphical SCADA System (IGSS) 9.0.0.11355 and earlier allow remote attackers to execute arbitrary code or cause a denial of service via a crafted packet to TCP port (1) 12397 or (2) 12399.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-5087",
+    "cvss": 5.0,
+    "products": [
+      "adastra:trace_mode_data_center"
+    ],
+    "description": "Unspecified vulnerability in AdAstrA TRACE MODE Data Center allows remote attackers to read arbitrary files via unknown vectors, as demonstrated by the GLEG Agora SCADA+ Exploit Pack for Immunity CANVAS.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2011-5163",
+    "cvss": 4.6,
+    "products": [
+      "mitsubishi-automation:mx4_scada",
+      "schneider-electric:citectscada"
+    ],
+    "description": "Buffer overflow in an unspecified third-party component in the Batch module for Schneider Electric CitectSCADA before 7.20 and Mitsubishi MX4 SCADA before 7.20 allows local users to execute arbitrary code via a long string in a login sequence.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-1824",
+    "cvss": 7.2,
+    "products": [
+      "measuresoft:scadapro_client",
+      "measuresoft:scadapro_server"
+    ],
+    "description": "Untrusted search path vulnerability in Measuresoft ScadaPro Client before 4.0.0 and ScadaPro Server before 4.0.0 allows local users to gain privileges via a Trojan horse DLL in the current working directory.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-3815",
+    "cvss": 9.3,
+    "products": [
+      "sielcosistemi:winlog_lite",
+      "sielcosistemi:winlog_pro"
+    ],
+    "description": "Buffer overflow in RunTime.exe in Sielco Sistemi Winlog Pro SCADA before 2.07.18 and Winlog Lite SCADA before 2.07.18 allows remote attackers to execute arbitrary code via a crafted packet to TCP port 46824.  NOTE: some of these details are obtained from third party information.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-4353",
+    "cvss": 9.3,
+    "products": [
+      "sielcosistemi:winlog_lite",
+      "sielcosistemi:winlog_pro"
+    ],
+    "description": "Stack-based buffer overflow in RunTime.exe in Sielco Sistemi Winlog Pro SCADA before 2.07.17 and Winlog Lite SCADA before 2.07.17 allows remote attackers to execute arbitrary code via a crafted port-46824 TCP packet that triggers an incorrect file-open attempt by the _TCPIPS_BinOpenFileFP function, ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-4354",
+    "cvss": 9.3,
+    "products": [
+      "sielcosistemi:winlog_lite",
+      "sielcosistemi:winlog_pro"
+    ],
+    "description": "TCPIPS_Story.dll in Sielco Sistemi Winlog Pro SCADA before 2.07.17 and Winlog Lite SCADA before 2.07.17 allows remote attackers to execute arbitrary code via a port-46824 TCP packet with a crafted positive integer after the opcode, triggering incorrect function-pointer processing that can lead to a ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-4355",
+    "cvss": 9.3,
+    "products": [
+      "sielcosistemi:winlog_lite",
+      "sielcosistemi:winlog_pro"
+    ],
+    "description": "TCPIPS_Story.dll in Sielco Sistemi Winlog Pro SCADA before 2.07.18 and Winlog Lite SCADA before 2.07.18 allows remote attackers to execute arbitrary code via a port-46824 TCP packet with a crafted negative integer after the opcode, triggering incorrect function-pointer processing that can lead to a ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-4356",
+    "cvss": 4.3,
+    "products": [
+      "sielcosistemi:winlog_lite",
+      "sielcosistemi:winlog_pro"
+    ],
+    "description": "Multiple directory traversal vulnerabilities in Sielco Sistemi Winlog Pro SCADA before 2.07.17 and Winlog Lite SCADA before 2.07.17 allow remote attackers to read arbitrary files via port-46824 TCP packets specifying a file-open operation with opcode 0x78 and a .. (dot dot) in a pathname, followed b",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-4357",
+    "cvss": 9.3,
+    "products": [
+      "sielcosistemi:winlog_lite",
+      "sielcosistemi:winlog_pro"
+    ],
+    "description": "Array index error in Sielco Sistemi Winlog Pro SCADA before 2.07.17 and Winlog Lite SCADA before 2.07.17 might allow remote attackers to execute arbitrary code by referencing, within a port-46824 TCP packet, an invalid file-pointer index that leads to execution of an EnterCriticalSection code block.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-4358",
+    "cvss": 9.3,
+    "products": [
+      "sielcosistemi:winlog_lite",
+      "sielcosistemi:winlog_pro"
+    ],
+    "description": "Sielco Sistemi Winlog Pro SCADA before 2.07.17 and Winlog Lite SCADA before 2.07.17 do not validate the return value of the realloc function, which allows remote attackers to cause a denial of service (invalid 0x00 write operation and daemon crash) or possibly have unspecified other impact via a por",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2012-4359",
+    "cvss": 9.3,
+    "products": [
+      "sielcosistemi:winlog_lite",
+      "sielcosistemi:winlog_pro"
+    ],
+    "description": "Sielco Sistemi Winlog Pro SCADA before 2.07.18 and Winlog Lite SCADA before 2.07.18 do not validate the return value of the realloc function, which allows remote attackers to cause a denial of service (invalid 0x00 write operation and daemon crash) or possibly have unspecified other impact via a por",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2013-1282",
+    "cvss": 5.0,
+    "products": [
+      "microsoft:active_directory",
+      "microsoft:active_directory_application_mode",
+      "microsoft:active_directory_lightweight_directory_service",
+      "microsoft:active_directory_services"
+    ],
+    "description": "The LDAP service in Microsoft Active Directory, Active Directory Application Mode (ADAM), Active Directory Lightweight Directory Service (AD LDS), and Active Directory Services allows remote attackers to cause a denial of service (memory consumption and service outage) via a crafted query, aka \"Memo",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2013-3185",
+    "cvss": 5.0,
+    "products": [
+      "microsoft:active_directory_federation_services",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_server_2012"
+    ],
+    "description": "Microsoft Active Directory Federation Services (AD FS) 1.x through 2.1 on Windows Server 2003 R2 SP2, Windows Server 2008 SP2 and R2 SP1, and Windows Server 2012 allows remote attackers to obtain sensitive information about the service account, and possibly conduct account-lockout attacks, by connec",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2013-3868",
+    "cvss": 5.0,
+    "products": [
+      "microsoft:active_directory_lightweight_directory_service",
+      "microsoft:windows_7",
+      "microsoft:windows_8",
+      "microsoft:windows_server_2008",
+      "microsoft:windows_server_2012",
+      "microsoft:windows_vista"
+    ],
+    "description": "Microsoft Active Directory Lightweight Directory Service (AD LDS) on Windows Vista SP2, Windows Server 2008 SP2 and R2 SP1, Windows 7 SP1, and Windows 8 and Active Directory Services on Windows Server 2008 SP2 and R2 SP1 and Server 2012 allow remote attackers to cause a denial of service (LDAP direc",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2014-6331",
+    "cvss": 5.0,
+    "products": [
+      "microsoft:active_directory_federation_services",
+      "microsoft:windows_2008",
+      "microsoft:windows_server_2012"
+    ],
+    "description": "Microsoft Active Directory Federation Services (AD FS) 2.0, 2.1, and 3.0, when a configured SAML Relying Party lacks a sign-out endpoint, does not properly process logoff actions, which makes it easier for remote attackers to obtain access by leveraging an unattended workstation, aka \"Active Directo",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2015-0012",
+    "cvss": 6.9,
+    "products": [
+      "microsoft:virtual_machine_manager"
+    ],
+    "description": "Microsoft System Center Virtual Machine Manager (VMM) 2012 R2 Update Rollup 4 does not properly validate the roles of users, which allows local users to obtain server and virtual-machine administrative privileges by establishing a server session with Active Directory credentials, aka \"Virtual Machin",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2015-1638",
+    "cvss": 5.8,
+    "products": [
+      "microsoft:windows_server_2012"
+    ],
+    "description": "Microsoft Active Directory Federation Services (AD FS) 3.0 on Windows Server 2012 R2 does not properly handle logoff actions, which allows remote attackers to bypass intended access restrictions by leveraging an unattended workstation, aka \"Active Directory Federation Services Information Disclosure",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2015-1757",
+    "cvss": 4.3,
+    "products": [
+      "microsoft:active_directory_federation_services"
+    ],
+    "description": "Cross-site scripting (XSS) vulnerability in adfs/ls in Active Directory Federation Services (AD FS) in Microsoft Windows Server 2008 SP2 and R2 SP1 and Server 2012 allows remote attackers to inject arbitrary web script or HTML via the wct parameter, aka \"ADFS XSS Elevation of Privilege Vulnerability",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2016-8742",
+    "cvss": 7.8,
+    "products": [
+      "apache:couchdb",
+      "microsoft:windows"
+    ],
+    "description": "The Windows installer that the Apache CouchDB team provides was vulnerable to local privilege escalation. All files in the install inherit the file permissions of the parent directory and therefore a non-privileged user can substitute any executable for the nssm.exe service launcher, or CouchDB batc",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2018-10381",
+    "cvss": 9.8,
+    "products": [
+      "mcafee:tunnelbear"
+    ],
+    "description": "TunnelBear 3.2.0.6 for Windows suffers from a SYSTEM privilege escalation vulnerability through the \"TunnelBearMaintenance\" service. This service establishes a NetNamedPipe endpoint that allows arbitrary installed applications to connect and call publicly exposed methods. The \"OpenVPNConnect\" method",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2018-1515",
+    "cvss": 7.4,
+    "products": [
+      "ibm:db2",
+      "linux:linux_kernel",
+      "microsoft:windows"
+    ],
+    "description": "IBM DB2 for Linux, UNIX and Windows (includes DB2 Connect Server) 10.5 and 11.1, under specific or unusual conditions, could allow a local user to overflow a buffer which may result in a privilege escalation to the DB2 instance owner. IBM X-Force ID: 141624.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2018-1544",
+    "cvss": 8.4,
+    "products": [
+      "ibm:db2",
+      "linux:linux_kernel",
+      "microsoft:windows"
+    ],
+    "description": "IBM DB2 for Linux, UNIX and Windows (includes DB2 Connect Server) 9.7, 10.1, 10.5, and 11.1 could allow a local user to overflow a buffer which may result in a privilege escalation to the DB2 instance owner. IBM X-Force ID: 142648.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2018-1565",
+    "cvss": 8.4,
+    "products": [
+      "ibm:db2",
+      "linux:linux_kernel",
+      "microsoft:windows"
+    ],
+    "description": "IBM DB2 for Linux, UNIX and Windows (includes DB2 Connect Server) 9.7, 10.1, 10.5, and 11.1 could allow a local user to overflow a buffer which may result in a privilege escalation to the DB2 instance owner. IBM X-Force ID: 143022.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2018-19999",
+    "cvss": 7.8,
+    "products": [
+      "solarwinds:serv-u_ftp_server"
+    ],
+    "description": "The local management interface in SolarWinds Serv-U FTP Server 15.1.6.25 has incorrect access controls that permit local users to bypass authentication in the application and execute code in the context of the Windows SYSTEM account, leading to privilege escalation. To exploit this vulnerability, an",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2019-7588",
+    "cvss": 6.7,
+    "products": [
+      "exacq:enterprise_system_manager",
+      "microsoft:windows"
+    ],
+    "description": "A vulnerability in the exacqVision Enterprise System Manager (ESM) v5.12.2 application whereby unauthorized privilege escalation can potentially be achieved. This vulnerability impacts exacqVision ESM v5.12.2 and all prior versions of ESM running on a Windows operating system. This issue does not im",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2020-4230",
+    "cvss": 6.7,
+    "products": [
+      "ibm:aix",
+      "ibm:db2",
+      "linux:linux_kernel",
+      "microsoft:windows"
+    ],
+    "description": "IBM DB2 for Linux, UNIX and Windows (includes DB2 Connect Server) 11.1 and 11.5 is vulnerable to an escalation of privilege when an authenticated local attacker with special permissions executes specially crafted Db2 commands. IBM X-Force ID: 175212.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2020-8239",
+    "cvss": 9.8,
+    "products": [
+      "pulsesecure:pulse_secure_desktop_client"
+    ],
+    "description": "A vulnerability in the Pulse Secure Desktop Client < 9.1R9 is vulnerable to the client registry privilege escalation attack. This fix also requires Server Side Upgrade due to Standalone Host Checker Client (Windows) and Windows PDC.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2021-22048",
+    "cvss": 8.8,
+    "products": [
+      "vmware:cloud_foundation",
+      "vmware:vcenter_server"
+    ],
+    "description": "The vCenter Server contains a privilege escalation vulnerability in the IWA (Integrated Windows Authentication) authentication mechanism. A malicious actor with non-administrative access to vCenter Server may exploit this issue to elevate privileges to a higher privileged group.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2021-27892",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows",
+      "ssh:tectia_client",
+      "ssh:tectia_connectsecure",
+      "ssh:tectia_server"
+    ],
+    "description": "SSH Tectia Client and Server before 6.4.19 on Windows allow local privilege escalation. ConnectSecure on Windows is affected.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2021-27893",
+    "cvss": 7.0,
+    "products": [
+      "microsoft:windows",
+      "ssh:tectia_client",
+      "ssh:tectia_connectsecure",
+      "ssh:tectia_server"
+    ],
+    "description": "SSH Tectia Client and Server before 6.4.19 on Windows allow local privilege escalation in nonstandard conditions. ConnectSecure on Windows is affected.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2021-37851",
+    "cvss": 7.3,
+    "products": [
+      "eset:endpoint_antivirus",
+      "eset:endpoint_security",
+      "eset:file_security",
+      "eset:internet_security",
+      "eset:mail_security",
+      "eset:nod32_antivirus"
+    ],
+    "description": "Local privilege escalation in Windows products of ESET allows user who is logged into the system to exploit repair feature of the installer to run malicious code with higher privileges. This issue affects: ESET, spol. s r.o. ESET NOD32 Antivirus 11.2 versions prior to 15.1.12.0. ESET, spol. s r.o. E",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2021-42954",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows",
+      "zohocorp:manageengine_remote_access_plus"
+    ],
+    "description": "Zoho Remote Access Plus Server Windows Desktop Binary fixed from 10.1.2121.1 is affected by incorrect access control. The installation directory is vulnerable to weak file permissions by allowing full control for Windows Everyone user group (non-admin or any guest users), thereby allowing privilege ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2021-44230",
+    "cvss": 6.5,
+    "products": [
+      "microsoft:windows",
+      "portswigger:burp_suite"
+    ],
+    "description": "PortSwigger Burp Suite Enterprise Edition before 2021.11 on Windows has weak file permissions for the embedded H2 database, which might lead to privilege escalation. This issue can be exploited by an adversary who has already compromised a valid Windows account on the server via separate means. In t",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2022-22528",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows",
+      "sap:adaptive_server_enterprise"
+    ],
+    "description": "SAP Adaptive Server Enterprise (ASE) - version 16.0, installation makes an entry in the system PATH environment variable in Windows platform which, under certain conditions, allows a Standard User to execute malicious Windows binaries which may lead to privilege escalation on the local system. The i",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2022-23511",
+    "cvss": 7.1,
+    "products": [
+      "amazon:cloudwatch_agent",
+      "microsoft:windows"
+    ],
+    "description": "A privilege escalation issue exists within the Amazon CloudWatch Agent for Windows, software for collecting metrics and logs from Amazon EC2 instances and on-premises servers, in versions up to and including v1.247354. When users trigger a repair of the Agent, a pop-up window opens with SYSTEM permi",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2022-27167",
+    "cvss": 7.1,
+    "products": [
+      "eset:endpoint_antivirus",
+      "eset:endpoint_security",
+      "eset:file_security",
+      "eset:internet_security",
+      "eset:mail_security",
+      "eset:nod32_antivirus"
+    ],
+    "description": "Privilege escalation vulnerability in Windows products of ESET, spol. s r.o. allows attacker to exploit \"Repair\" and \"Uninstall\" features what may lead to arbitrary file deletion. This issue affects: ESET, spol. s r.o. ESET NOD32 Antivirus 11.2 versions prior to 15.1.12.0. ESET, spol. s r.o. ESET In",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2022-27502",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows",
+      "realvnc:vnc_server"
+    ],
+    "description": "RealVNC VNC Server 6.9.0 through 5.1.0 for Windows allows local privilege escalation because an installer repair operation executes %TEMP% files as SYSTEM.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2022-41975",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows",
+      "realvnc:vnc_server",
+      "realvnc:vnc_viewer"
+    ],
+    "description": "RealVNC VNC Server before 6.11.0 and VNC Viewer before 6.22.826 on Windows allow local privilege escalation via MSI installer Repair mode.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2022-42972",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows_10",
+      "microsoft:windows_11",
+      "microsoft:windows_7",
+      "microsoft:windows_server_2016",
+      "microsoft:windows_server_2019",
+      "microsoft:windows_server_2022"
+    ],
+    "description": "A CWE-732: Incorrect Permission Assignment for Critical Resource vulnerability exists that could cause local privilege escalation when a local attacker modifies the webroot directory. Affected Products: APC Easy UPS Online Monitoring Software (Windows 7, 10, 11 & Windows Server 2016, 2019, 2022 - Ve",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2022-42973",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows_10",
+      "microsoft:windows_11",
+      "microsoft:windows_7",
+      "microsoft:windows_server_2016",
+      "microsoft:windows_server_2019",
+      "microsoft:windows_server_2022"
+    ],
+    "description": "A CWE-798: Use of Hard-coded Credentials vulnerability exists that could cause local privilege escalation when local attacker connects to the database. Affected Products: APC Easy UPS Online Monitoring Software (Windows 7, 10, 11 & Windows Server 2016, 2019, 2022 - Versions prior to V2.5-GA), APC Ea",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2023-31036",
+    "cvss": 7.5,
+    "products": [
+      "linux:linux_kernel",
+      "microsoft:windows",
+      "nvidia:triton_inference_server"
+    ],
+    "description": "NVIDIA Triton Inference Server for Linux and Windows contains a vulnerability where, when it is launched with the non-default command line option --model-control explicit, an attacker may use the model load API to cause a relative path traversal. A successful exploit of this vulnerability may lead t",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2023-34355",
+    "cvss": 6.7,
+    "products": [
+      "intel:integrated_bmc_video_driver",
+      "intel:server_board_m10jnp2sb"
+    ],
+    "description": "Uncontrolled search path element for some Intel(R) Server Board M10JNP2SB integrated BMC video drivers before version 3.0 for Microsoft Windows and before version 1.13.4 for linux may allow an authenticated user to potentially enable escalation of privilege via local access.",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2023-39246",
+    "cvss": 4.6,
+    "products": [
+      "dell:encryption",
+      "dell:endpoint_security_suite_enterprise",
+      "dell:security_management_server",
+      "microsoft:windows"
+    ],
+    "description": "\nDell Encryption, Dell Endpoint Security Suite Enterprise, and Dell Security Management Server version prior to 11.8.1 contain an Insecure Operation on Windows Junction Vulnerability during installation. A local malicious user could potentially exploit this vulnerability to create an arbitrary folde",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2024-0095",
+    "cvss": 9.0,
+    "products": [
+      "linux:linux_kernel",
+      "microsoft:windows",
+      "nvidia:triton_inference_server"
+    ],
+    "description": "NVIDIA Triton Inference Server for Linux and Windows contains a vulnerability where a user can inject forged logs and executable commands by injecting arbitrary data as a new log entry. A successful exploit of this vulnerability might lead to code execution, denial of service, escalation of privileg",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2024-28240",
+    "cvss": 7.3,
+    "products": [
+      "glpi-project:glpi_agent"
+    ],
+    "description": "The GLPI Agent is a generic management agent. A vulnerability that only affects GLPI-Agent installed on windows via MSI packaging can allow a local user to cause denial of agent service by replacing GLPI server url with a wrong url or disabling the service. Additionally, in the case the Deploy task ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2024-4712",
+    "cvss": 7.8,
+    "products": [
+      "microsoft:windows",
+      "papercut:papercut_mf",
+      "papercut:papercut_ng"
+    ],
+    "description": "An arbitrary file creation vulnerability exists in PaperCut NG/MF that only affects Windows servers with Web Print enabled.\u00a0This specific flaw exists within the image-handler process, which can incorrectly create files that don\u2019t exist when a maliciously formed payload is provided. This can lead to ",
+    "real": true
+  },
+  {
+    "cve_id": "CVE-2024-7553",
+    "cvss": 7.3,
+    "products": [
+      "microsoft:windows_10_1507",
+      "microsoft:windows_10_1511",
+      "microsoft:windows_10_1607",
+      "microsoft:windows_10_1703",
+      "microsoft:windows_10_1709",
+      "microsoft:windows_10_1803"
+    ],
+    "description": "Incorrect validation of files loaded from a local untrusted directory may allow local privilege escalation if the underlying operating systems is Windows. This may result in the application executing arbitrary behaviour determined by the contents of untrusted files. This issue affects MongoDB Server",
+    "real": true
+  }
+]
