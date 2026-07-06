@@ -10,6 +10,11 @@ import os
 import requests
 import streamlit as st
 
+try:
+    from streamlit_autorefresh import st_autorefresh
+except Exception:  # noqa: BLE001 — auto-refresh is optional; manual refresh still works
+    st_autorefresh = None
+
 API_BASE_URL = os.environ.get("NEXUS_API_BASE", "http://localhost:8000")
 
 # dark cyber theme (docs/UI.md)
@@ -75,7 +80,11 @@ def sidebar() -> int:
         ok = isinstance(metrics, dict) and metrics != {}
         st.markdown("Engine status: " + pill("● ONLINE" if ok else "● OFFLINE",
                                              SAFE if ok else THREAT), unsafe_allow_html=True)
-        refresh = st.slider("Auto-refresh (s)", 5, 60, 15)
+        live = st.toggle("Live auto-refresh", value=False,
+                         help="Poll the API on a timer. Off during a scripted demo so it can't reload mid-click.")
+        refresh = st.slider("Auto-refresh (s)", 5, 60, 15, disabled=not live)
+        if live and st_autorefresh is not None:
+            st_autorefresh(interval=refresh * 1000, key="nx_autorefresh")  # normal rerun, preserves state
         st.caption("Pages: Overview → Identity → Alerts → Attribution → Response → Twin → Evolution")
     return refresh
 

@@ -31,8 +31,12 @@ requests
 
 # Dashboard
 streamlit
+streamlit-autorefresh        # live timer-refresh (slider-controlled) so charts poll the API
 plotly
 pyvis                        # graph viz; verify Streamlit embed at build, else fall back to plotly network
+
+# Eval / charts
+matplotlib                   # eval/run_benchmarks.py PNG charts (optional; metrics.json is source of truth)
 
 # Utilities
 tenacity                     # LLM retry

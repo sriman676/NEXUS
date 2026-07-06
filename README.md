@@ -139,7 +139,7 @@ self-hosted NIM container — which is why the OpenAI-compatible + offline-cache
 ## Limitations & provenance
 
 - MTTD uses a **simulated clock** (labelled everywhere).
-- Charts (`eval/charts/*.png`) are emitted only if `matplotlib` is installed; `metrics.json` is the source of truth regardless (0 charts in this build — matplotlib not in the pinned env).
+- Charts (`eval/charts/*.png`) are emitted by the harness (matplotlib is pinned); `metrics.json` remains the source of truth regardless.
 - Metrics table above reflects the commit stamped in `metrics.json` (`generated_at` + `git_sha` shown on the dashboard card).
 
 ## Layout
@@ -147,4 +147,4 @@ self-hosted NIM container — which is why the OpenAI-compatible + offline-cache
 `core/` HIDRA (graph, features, CARW) · `agents/` 5 agents + base · `evolve/` self-evolving loop ·
 `rag/` ATT&CK ingest/retrieve · `llm/` single NIM/offline client · `playbooks/` + hash-chain audit ·
 `api/` FastAPI · `dashboard/` 7-page Streamlit console · `eval/` benchmark harness · `data/` synthetic + scenarios ·
-`tests/` full offline suite · `docs/` spec + generated threat model.
+`tests/` full offline suite · `docs/generated/THREATMODEL.md` threat model.
