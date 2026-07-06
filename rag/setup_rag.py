@@ -4,7 +4,8 @@ from __future__ import annotations
 import logging
 
 from rag.ingest import (
-    build_technique_document, load_advisories, load_techniques, write_subset, SUBSET_PATH,
+    auto_update_attack, build_technique_document, load_advisories, load_techniques,
+    write_subset, SUBSET_PATH,
 )
 from rag.retrieve import ChromaClient
 
@@ -12,6 +13,7 @@ log = logging.getLogger("nexus.rag")
 
 
 def ingest_attack(client: ChromaClient) -> tuple[int, str]:
+    auto_update_attack()   # refresh from the live ATT&CK distribution when stale (offline-safe)
     techniques, source = load_techniques()
     if source == "attack-stix-full":
         n = write_subset(techniques)   # refresh committed fallback from real data
@@ -50,6 +52,17 @@ def setup_rag(persist_dir: str = "./chroma_store") -> dict:
         top = hits[0]["metadata"]["technique_id"] if hits else "—"
         log.info("smoke query %-22s → %s", q, top)
     return counts
+
+
+def refresh_corpora(persist_dir: str = "./chroma_store", force: bool = False) -> dict:
+    """Scheduler-callable: auto-update ATT&CK then re-ingest changed techniques (idempotent upsert)."""
+    info = auto_update_attack(force=force)
+    if not info.get("updated"):
+        return info
+    client = ChromaClient(persist_dir)
+    n, source = ingest_attack(client)
+    info["reingested"] = n
+    return info
 
 
 if __name__ == "__main__":

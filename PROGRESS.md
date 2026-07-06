@@ -16,6 +16,14 @@
 | P9 | EVOLVE loop | ☐ | | |
 | P10 | Eval + README + threat model + release | ☐ | | |
 
+## Owner-requested enhancements (added post-P5)
+| Enhancement | Status | Notes |
+|---|---|---|
+| Live ATT&CK auto-update via API | ☑ | `rag/ingest.py::auto_update_attack` (TTL-staleness, re-downloads STIX, refreshes committed subset + version file); offline-safe skip. Wired into `setup_rag.ingest_attack` + `refresh_corpora()` for the P7 scheduler. |
+| Self-improving speed (faster each run) | ☑ | `core/cache.py` content-hash artifact cache (ecc:content-hash-cache-pattern) — `build_detector` warm-hits skip retraining. `evolve/perf.py` records per-run durations + `speedup_trend()` (cold→warm). |
+| Self-evolving loop across whole project | ◐ | Perf mechanism (E6) + cache scaffolded and feed EVOLVE; full E1–E5 loop is P9 (needs P6+P7). |
+| Skills/plugins usage | ☑ | Invoked ecc:content-hash-cache-pattern (grounded the cache); ponytail active throughout. Deliberately did NOT spawn agent swarms (cost + global "no simultaneous orchestration plugins" rule). |
+
 ## Self-review log (one block per phase — CLAUDE.md §8)
 ### P0
 - Checklist diff vs spec: dir tree + evolve/ + eval/ created; config.py/.env.example per CONFIG.md; requirements + lock frozen (140 deps); db/session.py (WAL); main.py factory (+/health); conftest skeleton; PROGRESS.md. All present.

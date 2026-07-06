@@ -8,8 +8,13 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 
 log = logging.getLogger("nexus.rag")
+
+CACHE_TTL_DAYS = 7                       # auto-refresh ATT&CK when the cache is older than this
+VERSION_PATH = "data/fixtures/attck_version.json"
+ATTACK_CACHE = "data/raw/enterprise-attack.json"
 
 # Canonical distribution (VERIFY at build — mitre-attack/attack-stix-data is the current one).
 ATTACK_URL = ("https://raw.githubusercontent.com/mitre-attack/attack-stix-data/"
@@ -123,6 +128,46 @@ def load_techniques(cache_path: str = "data/raw/enterprise-attack.json") -> tupl
             log.warning("parse failed (%s); using subset", e)
     with open(SUBSET_PATH, encoding="utf-8") as f:
         return json.load(f), "attck_subset"
+
+
+def is_stale(path: str = ATTACK_CACHE, ttl_days: int = CACHE_TTL_DAYS) -> bool:
+    """True if the ATT&CK cache is missing or older than the TTL → should auto-update."""
+    if not os.path.exists(path):
+        return True
+    age_days = (time.time() - os.path.getmtime(path)) / 86400.0
+    return age_days > ttl_days
+
+
+def _spec_version(json_path: str) -> str:
+    try:
+        with open(json_path, encoding="utf-8") as f:
+            return json.load(f).get("spec_version", "unknown")
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
+def auto_update_attack(cache_path: str = ATTACK_CACHE, force: bool = False) -> dict:
+    """Auto-refresh the ATT&CK corpus from the live distribution when stale (API-driven).
+
+    Offline-safe: on no network the committed subset is kept and used. Records the
+    version so the dashboard/eval can show corpus freshness.
+    """
+    if not (force or is_stale(cache_path)):
+        return {"updated": False, "reason": "fresh", "spec_version": _spec_version(cache_path)}
+    if force and os.path.exists(cache_path):
+        os.remove(cache_path)
+    ok = download_attack(cache_path)
+    if not ok:
+        return {"updated": False, "reason": "offline_or_failed"}
+    techniques = parse_attack_techniques(cache_path)
+    n_subset = write_subset(techniques)
+    info = {"updated": True, "technique_count": len(techniques), "subset_count": n_subset,
+            "spec_version": _spec_version(cache_path), "updated_at": int(time.time())}
+    os.makedirs(os.path.dirname(VERSION_PATH) or ".", exist_ok=True)
+    with open(VERSION_PATH, "w", encoding="utf-8") as f:
+        json.dump(info, f, indent=2)
+    log.info("ATT&CK auto-update: %s", info)
+    return info
 
 
 def load_advisories(folder: str = "data/fixtures/certin_advisories") -> list[dict]:

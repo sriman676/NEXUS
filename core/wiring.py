@@ -16,14 +16,28 @@ log = logging.getLogger("nexus.wiring")
 BASELINE_PATH = "models/baselines.joblib"
 
 
-def build_detector(settings, events_per_day: int | None = None, persist: bool = True) -> HybridDetector:
-    epd = events_per_day if events_per_day is not None else settings.events_per_day
+def _train_detector(settings, epd: int) -> HybridDetector:
+    """Pure trainer — cache-unaware (ecc:content-hash-cache-pattern)."""
     det = HybridDetector()
     gen = SyntheticLogGenerator(seed=settings.seed)
     for ident in SYNTHETIC_IDENTITIES:
         events = gen.generate_baseline_logs(ident["identity_id"], days=settings.baseline_days,
                                             events_per_day=epd)
         det.build_baseline(ident["identity_id"], events)
+    return det
+
+
+def build_detector(settings, events_per_day: int | None = None, persist: bool = True,
+                   use_cache: bool = True) -> HybridDetector:
+    """Content-hash cached: identical training config → warm cache hit (fast). Records the run."""
+    from core.cache import CACHE_VERSION, cached_artifact, content_hash
+    from evolve.perf import record_run
+    epd = events_per_day if events_per_day is not None else settings.events_per_day
+    key = content_hash({"kind": "baselines", "v": CACHE_VERSION, "seed": settings.seed,
+                        "days": settings.baseline_days, "epd": epd,
+                        "ids": [i["identity_id"] for i in SYNTHETIC_IDENTITIES]})
+    det, hit, dt = cached_artifact(key, lambda: _train_detector(settings, epd), enabled=use_cache)
+    record_run("build_detector", dt, hit)
     if persist:
         det.save(BASELINE_PATH)
     return det
