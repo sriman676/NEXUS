@@ -1,151 +1,216 @@
-# NEXUS — Identity-Centric Cyber Resilience for Critical National Infrastructure
+# NEXUS
 
-> NEXUS makes **identity the correlation axis** across all five ET-Hackathon PS7 areas — behavioural
-> **detection**, MITRE **attribution**, gated **response**, identity-weighted **vulnerability** triage,
-> and digital-**twin** simulation — and then **provably improves itself, safely**, from analyst feedback.
-> Powered by the HIDRA engine. Runs **fully offline** from committed fixtures + a recorded LLM cache.
+> Identity-centric cyber resilience for critical infrastructure. NEXUS correlates detection, MITRE ATT&CK attribution, gated response, vulnerability prioritization, and digital-twin simulation around identity, then improves itself safely from analyst feedback.
 
-Every metric below is produced by `eval/run_benchmarks.py` → `data/metrics.json`. Nothing is hand-typed.
+FastAPI powers the API, Streamlit powers the dashboard, and HIDRA is the core engine. The demo runs offline by default from committed fixtures and a recorded LLM cache.
 
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](README.md)
+[![Install](https://img.shields.io/badge/One--command-setup-111827.svg)](README.md)
 
-## Quickstart (offline, deterministic)
+## At a Glance
 
-```bash
-python -m venv .venv && .venv\Scripts\activate      # Windows (use source .venv/bin/activate on *nix)
-pip install -r requirements.lock.txt                # pinned, reproducible env
-python scripts/setup_demo.py --reset                # seed SQLite + graph + baselines (seed=42)
-pytest -q                                           # full suite, offline, deterministic
+| What | Details |
+|---|---|
+| Mode | Offline by default, online optional |
+| API | FastAPI + Uvicorn |
+| UI | Streamlit SOC console |
+| Data | SQLite + local vector store + committed fixtures |
+| Install | `python install.py` or `npm run setup` |
+| Launch | `uvicorn main:app --port 8000` and `streamlit run dashboard/app.py` |
 
-# two terminals:
-uvicorn main:app --port 8000                        # API
-streamlit run dashboard/app.py                      # dashboard → http://localhost:8501
-```
+## What’s Included
 
-First-ever `setup_demo` needs network once (downloads the MiniLM embedding model + MITRE ATT&CK STIX);
-every run afterwards is offline. `DEMO_MODE=offline` is the default and needs no NIM key.
+- One-command bootstrap for Windows, macOS, and Linux.
+- Node-friendly wrapper for teams that prefer `npm`.
+- Clear first-run notes for the offline/online split.
+- A compact feature overview and a more scan-friendly structure.
+- A GitHub-ready description you can copy into the repository summary.
 
-Regenerate metrics (optional):
-```bash
-python eval/run_benchmarks.py                       # scenario A + naive-baseline comparison
-python eval/run_benchmarks.py --compare-evolution   # A → feedback → evolve → B delta
-```
+## Table of Contents
 
----
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Install](#install)
+- [Run It](#run-it)
+- [First Run Notes](#first-run-notes)
+- [Features](#features)
+- [Metrics Snapshot](#metrics-snapshot)
+- [Self-Evolution](#self-evolution)
+- [Security and Limits](#security-and-limits)
+- [Project Layout](#project-layout)
+- [Why the Requirements Are Split](#why-the-requirements-are-split)
+- [License](#license)
+
+## Overview
+
+NEXUS is an identity-centric cyber resilience platform for critical infrastructure. It brings detection,
+MITRE ATT&CK attribution, gated response, vulnerability prioritization, and digital-twin simulation into one
+identity-first control loop.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  subgraph Ingest
-    E[Events / logs] --> ORCH[Orchestrator\nasync, degrade-safe]
-  end
-  ORCH --> A1[Anomaly Agent\nper-identity IsolationForest]
-  A1 --> HIDRA[HIDRA Engine\nIdentity Graph + CARW risk]
-  A1 --> A2[Attribution Agent\nRAG over MITRE ATT&CK + institutional memory]
-  A2 --> A3[Response Agent\nrule table + blast-radius gate]
-  A3 --> AUD[(Hash-chained audit log)]
-  HIDRA --> A4[Vuln Agent\nidentity-weighted CVE queue]
-  HIDRA --> A5[Digital Twin\nwhat-if on a graph copy]
-  A1 & A2 & A3 --> FB[Analyst feedback\nTP/FP · confirm/reject]
-  FB --> EV[EVOLVE loop\nE1..E5 bounded · versioned · freezable]
-  EV -->|per-cohort thresholds + CARW weight drift| HIDRA
-  EV --> MEM[(nexus_incidents\ninstitutional memory)]
-  MEM --> A2
-  ORCH --> API[/FastAPI/] --> UI[Streamlit SOC console]
+  E[Events / logs] --> O[Orchestrator\nasync, degrade-safe]
+  O --> D[Anomaly Agent\nper-identity IsolationForest]
+  D --> H[HIDRA Engine\nIdentity graph + CARW risk]
+  D --> A[Attribution Agent\nMITRE ATT&CK RAG + memory]
+  A --> R[Response Agent\npolicy table + blast-radius gate]
+  R --> L[(Hash-chained audit log)]
+  H --> V[Vuln Agent\nidentity-weighted CVE queue]
+  H --> T[Digital Twin\nwhat-if on a graph copy]
+  D & A & R --> F[Analyst feedback\nconfirm / reject / label]
+  F --> E2[EVOLVE loop\nbounded, versioned, freezable]
+  E2 -->|thresholds + CARW drift| H
+  E2 --> M[(nexus_incidents\ninstitutional memory)]
+  M --> A
+  O --> API[/FastAPI API/] --> UI[Streamlit dashboard]
 ```
 
-Detection reads the live EVOLVE config every event, so learned changes alter behaviour **with zero
-frontend code change**. The blast-radius safety gate and the audit chain are **excluded from adaptation**.
+## What Makes It Different
 
----
+- Identity is the primary correlation key across the whole system.
+- Detection, attribution, response, and vulnerability triage feed each other instead of living in separate silos.
+- EVOLVE updates thresholds and weights without requiring frontend changes.
+- Safety is built in: bounded drift, rollback snapshots, audited actions, and blast-radius gating.
 
-## Measured results (`data/metrics.json`, git `125b6fe`)
+## Install
 
-Detection is windowed at 5 min; a window is malicious iff it overlaps an injected SILENT VAULT stage.
+Run this from the repository root on Windows, macOS, or Linux:
 
-| Metric | NEXUS | Naive baseline* |
-|---|---|---|
+```bash
+python install.py
+```
+
+If you prefer Node tooling, use:
+
+```bash
+npm run setup
+```
+
+Both commands do the same thing: create or reuse `.venv`, install the pinned lockfile, seed the demo environment, and print the exact commands to start the API and dashboard.
+
+If you only want dependencies without seeding the demo, use:
+
+```bash
+python install.py --skip-demo
+```
+
+## Manual Install
+
+Use this if you prefer to control each step yourself.
+
+### Bash / macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.lock.txt
+python scripts/setup_demo.py --reset
+```
+
+### Windows PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.lock.txt
+python scripts/setup_demo.py --reset
+```
+
+### Windows Command Prompt
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.lock.txt
+python scripts/setup_demo.py --reset
+```
+
+## Run It
+
+```bash
+uvicorn main:app --port 8000
+streamlit run dashboard/app.py
+```
+
+Open `http://localhost:8000/health` for the API health check and `http://localhost:8501` for the dashboard.
+
+## First Run Notes
+
+- `scripts/setup_demo.py --reset` seeds SQLite, the graph snapshot, baselines, and the initial config.
+- The first run may download the MiniLM embedding model and MITRE ATT&CK fixtures; after that, the demo is offline.
+- `DEMO_MODE=offline` is the default and does not require a NIM key.
+- To enable online LLM mode, set `DEMO_MODE=online`, `NVIDIA_API_KEY`, and `NIM_MODEL` in `.env`.
+
+## Features
+
+- Offline-first demo mode with deterministic fixtures.
+- Identity graph scoring and cohort-aware anomaly detection.
+- MITRE ATT&CK attribution with citation-backed retrieval.
+- Response gating for low-risk automation and human escalation.
+- Digital twin simulation for what-if analysis.
+- Self-evolution with bounded threshold tuning, config snapshots, and auditability.
+
+## Project Layout
+
+- `agents/` anomaly, attribution, response, digital-twin, and vulnerability agents
+- `api/` FastAPI routes and dependency wiring
+- `core/` HIDRA graph, features, topology, and risk scoring
+- `dashboard/` Streamlit UI and pages
+- `data/` fixtures, synthetic scenarios, and metrics
+- `db/` database models and session setup
+- `eval/` benchmark harness and charts
+- `evolve/` bounded self-improvement loop
+- `llm/` offline and NVIDIA NIM client logic
+- `playbooks/` playbook definitions and audit support
+- `rag/` retrieval and ingestion for ATT&CK and memory
+- `tests/` offline regression and smoke tests
+
+## Metrics Snapshot
+
+Detection uses a 5-minute window. A window is malicious if it overlaps an injected SILENT VAULT stage.
+
+| Metric | NEXUS | Naive baseline |
+|---|---:|---:|
 | Precision | 0.14 | 0.10 |
-| **Recall** | **1.00** | 0.33 |
+| Recall | 1.00 | 0.33 |
 | FPR | 0.27 | 0.13 |
 | F1 | 0.24 | 0.15 |
-| Stages detected | **6 / 6** | — |
+| Stages detected | 6 / 6 | - |
 
-\* Baseline = static `|z|>3` on `bytes_out` + `failed_auth` only; no identity, graph, or adaptation (in-repo, same data, same definitions).
+Baseline means static `|z| > 3` on `bytes_out` and `failed_auth` only, with no identity graph or adaptive loop.
 
-- **Attribution**: 0.83 technique-level accuracy (5/6 stages), **100% citation coverage** (cites only retrieved corpus chunks).
-- **Response**: 2 autonomous actions, **0 blast-radius gate violations** (must be 0), rest escalated to a human.
-- **Audit**: chain **verified**, length 25, 100% action coverage.
-- **MTTD**: median 0 s on the simulated clock (stages detected in their injection window).
-- **Self-evolution A/B** (1 bounded cycle): FP 38→38, attribution confidence 0.500→0.503 — a small, honest delta by design (bounds + step caps make large swings impossible).
+## Self-Evolution
 
-**We lead on recall and catch every stage; precision is deliberately not tuned up** — the per-identity
-IsolationForest (contamination 0.05) trades false positives for recall, and the FP-reduction lever is
-exactly what the EVOLVE threshold tuner adjusts from analyst feedback over time. This is reported, not hidden.
+EVOLVE is designed to be safe first:
 
----
+- Bounded thresholds in the configured range.
+- Limited CARW weight drift per cycle.
+- Versioned snapshots for rollback.
+- Hash-chained audit entries for every adaptation.
+- Immediate freeze support with `EVOLVE_ENABLED=false`.
 
-## Self-evolution (the differentiator + a safety story)
+The main mechanisms are per-cohort threshold tuning, CARW nudging, baseline refresh with poisoning guards, playbook efficacy ranking, and institutional memory for confirmed incidents.
 
-Four invariants, enforced in code and unit-tested (`tests/test_evolve.py`):
+## Security and Limits
 
-1. **Bounded** — thresholds ∈ [0.50, 0.80], CARW weight drift ≤ ±0.05/dim, ≤ one step per cycle. *(1000-cycle fuzz test proves it.)*
-2. **Reversible** — every cycle writes a versioned config snapshot; one-click rollback.
-3. **Audited** — every adaptation is a hash-chained audit entry (same chain as playbooks).
-4. **Freezable** — `EVOLVE_ENABLED=false` stops all adaptation instantly; detection keeps running on last-good config.
+- No secrets are committed; `.env` stays local.
+- SQL is parameterized through SQLAlchemy.
+- The audit log is tamper-evident, not tamper-proof.
+- Playbooks are simulated, not connected to live EDR or firewall tooling.
+- There is no production authn/authz layer in the demo.
+- CORS is open for local development only.
 
-Mechanisms: **E1** per-cohort threshold tuner · **E2** CARW weight nudger · **E3** baseline refresh with a
-poisoning guard (MALICIOUS-verdicted windows excluded) + regression gate (a refresh that stops flagging known
-attacks is rejected) · **E4** playbook efficacy ranking · **E5** institutional memory (confirmed incidents
-written to `nexus_incidents`; attribution recalls "similar past incident").
+See `docs/generated/THREATMODEL.md` for the full threat model.
 
----
+## Why the Requirements Are Split
 
-## Security notes (honest — see `docs/generated/THREATMODEL.md`)
+- `requirements.txt` is the direct dependency list for local development and installs.
+- `requirements.lock.txt` is the reproducible, fully pinned environment used by the installer.
+- If you want maximum stability, always install from the lockfile.
 
-Implemented hygiene: no secrets in code (`.env` git-ignored, `.env.example` committed); parameterized SQL
-via SQLAlchemy only; no `eval`/`exec`; `joblib` used only on self-produced model files; Pydantic validation
-at API boundaries; hash-chained tamper-**evident** audit log; pinned `requirements.lock.txt`; LLM output is
-data, never code (schema-validated, T-IDs post-filtered against the corpus, never selects/gates playbooks).
+## License
 
-Limitations (not hidden):
-- **No authn/authz** on API/dashboard — out of hackathon scope; production fronts this with SSO + RBAC (and NEXUS would monitor those identities too).
-- Playbooks are **simulated**; real EDR/firewall needs signed, least-privilege connectors.
-- SQLite chain is tamper-**evident, not tamper-proof** — production anchors chain heads to an external WORM store.
-- EVOLVE feedback-poisoning surface mitigated (bounds, caps, operator-attributed audited feedback, poisoning-guarded retrain); full defense adds feedback quorum.
-- CORS open for the localhost demo only.
-
----
-
-## Scaling (swap adapters, not logic)
-
-| Demo component | Interface | Production swap |
-|---|---|---|
-| SQLite | SQLAlchemy `database_url` | PostgreSQL (+ TimescaleDB for risk history) |
-| ChromaDB | `ChromaClient` | pgvector / managed vector DB |
-| NetworkX graph | `IdentityGraph` | Neo4j / TigerGraph (>10⁵ identities) |
-| Synthetic feed | `Orchestrator.process_event(dict)` | Kafka consumer → same method |
-| asyncio | orchestrator cycles | Celery / Temporal workers |
-| Streamlit | REST API only | Grafana / React SOC console |
-| One NIM model | `LLMClient.complete()` | model router; cache layer already present |
-
-Algorithmic: baselines are O(cohorts) to train, O(1)+O(14) to score; CARW is O(5)/event; LLM fires only above
-threshold (cost scales with alerts, not events); EVOLVE cycles are O(feedback). Air-gapped CNI variant runs a
-self-hosted NIM container — which is why the OpenAI-compatible + offline-cache design was chosen.
-
----
-
-## Limitations & provenance
-
-- MTTD uses a **simulated clock** (labelled everywhere).
-- Charts (`eval/charts/*.png`) are emitted by the harness (matplotlib is pinned); `metrics.json` remains the source of truth regardless.
-- Metrics table above reflects the commit stamped in `metrics.json` (`generated_at` + `git_sha` shown on the dashboard card).
-
-## Layout
-
-`core/` HIDRA (graph, features, CARW) · `agents/` 5 agents + base · `evolve/` self-evolving loop ·
-`rag/` ATT&CK ingest/retrieve · `llm/` single NIM/offline client · `playbooks/` + hash-chain audit ·
-`api/` FastAPI · `dashboard/` 7-page Streamlit console · `eval/` benchmark harness · `data/` synthetic + scenarios ·
-`tests/` full offline suite · `docs/generated/THREATMODEL.md` threat model.
-# NEXUS
+NEXUS is released under the MIT License. See [LICENSE](LICENSE) for the full text.

@@ -1,46 +1,46 @@
 # Core framework
-fastapi
-uvicorn[standard]
-pydantic
-pydantic-settings
-python-dotenv
+fastapi==0.139.0
+uvicorn[standard]==0.50.0
+pydantic==2.13.4
+pydantic-settings==2.14.2
+python-dotenv==1.2.2
 
 # LLM — NVIDIA NIM via OpenAI-compatible SDK (NO langgraph, NO anthropic SDK)
-openai                       # points at NIM base_url; model from env NIM_MODEL
+openai==2.44.0                       # points at NIM base_url; model from env NIM_MODEL
 
 # ML / anomaly detection
-scikit-learn
-numpy
-pandas
-scipy
-joblib
+scikit-learn==1.9.0
+numpy==2.5.1
+pandas==3.0.3
+scipy==1.18.0
+joblib==1.5.3
 
 # RAG / vector DB
-chromadb
-sentence-transformers        # local embeddings (all-MiniLM-L6-v2)
+chromadb==1.5.9
+sentence-transformers==5.6.0        # local embeddings (all-MiniLM-L6-v2)
 
 # Identity graph
-networkx
+networkx==3.6.1
 
 # Database (SQLite — no Postgres, no psycopg2)
-sqlalchemy
+sqlalchemy==2.0.51
 
 # HTTP
-httpx
-requests
+httpx==0.28.1
+requests==2.34.2
 
 # Dashboard
-streamlit
-streamlit-autorefresh        # live timer-refresh (slider-controlled) so charts poll the API
-plotly
-pyvis                        # graph viz; verify Streamlit embed at build, else fall back to plotly network
+streamlit==1.58.0
+streamlit-autorefresh==1.0.1        # live timer-refresh (slider-controlled) so charts poll the API
+plotly==6.8.0
+pyvis==0.3.2                        # graph viz; verify Streamlit embed at build, else fall back to plotly network
 
 # Eval / charts
-matplotlib                   # eval/run_benchmarks.py PNG charts (optional; metrics.json is source of truth)
+matplotlib==3.11.0                   # eval/run_benchmarks.py PNG charts (optional; metrics.json is source of truth)
 
 # Utilities
-tenacity                     # LLM retry
+tenacity==9.1.4                     # LLM retry
 
 # Test
-pytest
-pytest-asyncio
+pytest==9.1.1
+pytest-asyncio==1.4.0

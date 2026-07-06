@@ -1,0 +1,13 @@
+{
+  "name": "nexus",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Identity-centric cyber resilience platform for critical infrastructure.",
+  "scripts": {
+    "setup": "python install.py",
+    "setup:skip-demo": "python install.py --skip-demo",
+    "api": "uvicorn main:app --port 8000",
+    "dashboard": "streamlit run dashboard/app.py",
+    "test": "pytest -q"
+  }
+}
