@@ -35,6 +35,7 @@ def run(command: list[str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Bootstrap the NEXUS demo environment.")
     parser.add_argument("--venv", default=str(DEFAULT_VENV), help="Virtual environment directory.")
+    parser.add_argument("--full", action="store_true", help="Run the full setup flow explicitly.")
     parser.add_argument("--skip-demo", action="store_true", help="Install dependencies only.")
     parser.add_argument("--no-reset", action="store_true", help="Do not pass --reset to setup_demo.py.")
     args = parser.parse_args()

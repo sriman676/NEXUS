@@ -31,7 +31,7 @@ FastAPI powers the API, Streamlit powers the dashboard, and HIDRA is the core en
 | API | FastAPI + Uvicorn |
 | UI | Streamlit SOC console |
 | Data | SQLite + local vector store + committed fixtures |
-| Install | `python install.py` or `npm run setup` |
+| Install | `python install.py`, `npm run setup:full`, or `npx github:sriman676/NEXUS full` |
 | Launch | `uvicorn main:app --port 8000` and `streamlit run dashboard/app.py` |
 
 ## What’s Included
@@ -86,10 +86,20 @@ python install.py
 If you prefer Node tooling, use:
 
 ```bash
-npm run setup
+npm run setup:full
 ```
 
-Both commands do the same thing: create or reuse `.venv`, install the pinned lockfile, seed the demo environment, and print the exact commands to start the API and dashboard.
+If you want a command-style entry point, use:
+
+```bash
+npx github:sriman676/NEXUS full
+```
+
+Once the package is published to npm, the command can be installed globally and used as `nexus`.
+
+All of these commands do the same full setup: create or reuse `.venv`, install the pinned lockfile, seed the demo environment, and print the exact commands to start the API and dashboard.
+
+If you want the CLI form without the explicit `full` argument after publishing, use `nexus`.
 
 If you only want dependencies without seeding the demo, use:
 
