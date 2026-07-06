@@ -97,6 +97,7 @@ class Orchestrator:
         with self.session_factory() as s:
             already = s.get(AnomalyRow, eid) is not None
         state = await self._run_agent("anomaly_agent", state)
+        self._record_risk(state)
         if state.anomaly_event is None:
             return state
         if already:
@@ -128,6 +129,22 @@ class Orchestrator:
         if agent is None:
             raise RuntimeError("twin agent not wired (P6)")
         return await agent.simulate(request)
+
+    def _record_risk(self, state: PipelineState) -> None:
+        """Persist a risk-history row so the identity sparkline (GET .../history) has data."""
+        if state.risk is None:
+            return
+        from db.models import IdentityRiskHistory
+        try:
+            r = state.risk
+            with self.session_factory() as s:
+                s.add(IdentityRiskHistory(
+                    identity_id=r.identity_id, risk_score=r.composite_score, risk_level=r.risk_level,
+                    risk_dimensions=json.dumps(r.dimension_breakdown),
+                    active_weights=json.dumps(r.active_weights)))
+                s.commit()
+        except Exception:  # noqa: BLE001 — history is telemetry, never block the pipeline
+            pass
 
     def _notify(self, state: PipelineState) -> None:
         from db.models import DashboardEvent

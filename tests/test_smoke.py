@@ -9,7 +9,7 @@ def test_config_defaults():
 
 def test_app_imports_and_health():
     from main import app
-    routes = {r.path for r in app.routes}
+    routes = {getattr(r, "path", None) for r in app.routes}
     assert "/health" in routes
 
 
