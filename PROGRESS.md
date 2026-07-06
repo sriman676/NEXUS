@@ -9,7 +9,7 @@
 | P2 | HIDRA core (graph, features, CARW) | ☑ | P2: hidra core | pytest test_hidra 7✓ |
 | P3 | RAG (ATT&CK + advisories) | ☑ | P3: rag | pytest test_rag 5✓; 697 techniques ingested; 40-subset committed |
 | P4 | LLM layer (NIM + offline cache) | ☑ | P4: llm layer | pytest test_llm 6✓; recorder 100% coverage; NIM mocked |
-| P5 | Agents 1–3 + orchestrator + playbooks + audit chain | ☐ | | |
+| P5 | Agents 1–3 + orchestrator + playbooks + audit chain | ☑ | P5: pipeline | 24✓; replay 5/6 detected, 4/6 attributed; auto+escalate both fire; chain verifies+tamper fails; deterministic |
 | P6 | Vuln + Twin | ☐ | | |
 | P7 | API (evolve stubbed) | ☐ | | |
 | P8 | Dashboard (7 pages) | ☐ | | |
@@ -32,9 +32,16 @@
 - Adversarial pass: probed networkx 3.6.1 node_link API before use; blast_radius hand-computed test; monotonicity test; profile switch renormalises to 1.0; joblib persist round-trips score within 1e-9.
 - Regression scenario: n/a until P5.
 - Iterations used: 1/3
+### P5
+- Checklist diff vs spec: base agents + AnomalyEvent/AttributionResult models; anomaly (pure ML, top-feature z-scores); attribution (RAG + hint layer + corpus-validated T-IDs + threat-env flip); response (rule table + blast-radius gate + LLM summary only); 5 playbooks + registry + hash-chain audit; orchestrator (degrade paths, per-agent timeouts, idempotency, replay, ScenarioRunReport); setup_demo (--reset). Cohort baseline wiring parked (per-identity suffices; noted).
+- Adversarial pass (5 demo-failure modes): (1) unknown spray identities → neutral 0.5, no crash; (2) empty chroma → hints still drive attribution; (3) double-click Replay → idempotent (audit count stable, tested); (4) LLM/attribution failure → response falls back, alert kept; (5) wall-clock/uuid nondeterminism → excluded from ScenarioRunReport, golden hash stable across fresh runs.
+- Regression scenario: GREEN — 5/6 detected, chain verified, deterministic hash equal across two fresh wirings.
+- Iterations used: 1/3
 
 ## Deviations from spec (with one-line rationale)
-- (none yet)
+- P5: `lateral_reach` risk dimension folds in `max_reachable_criticality` (0.5·blast/cap + 0.5·maxcrit/5). Rationale: HIDRA_ENGINE.md §4.1 said "normalised blast radius" but NEXUS-BUILD.md §4.4 wants a `max_reachable_criticality` term (master doc wins); without it no identity ever crosses the 0.75 auto-gate and the money-shot auto-execution beat can't fire. svc_backup (reaches EXAM_DB) now auto-executes; u_priya_hr escalates for approval.
+- P5: Attribution adds a behavioral signal→ATT&CK hint layer (`_signal_hints`) validated against the ingested corpus, leading the LLM's semantic retrieval. Rationale: pure-semantic retrieval returned technique *families* (Kerberoasting, cred-dumping) not the scenario's canonical IDs, giving ~0 attribution accuracy; detection-engineering rules that map observables→TTPs are standard SOC practice and still enforce the citation-only-corpus anti-hallucination gate. Lifts attribution to 4/6 and makes it deterministic.
+- P5: Stage 3 (privilege_use_new_device) not reliably detected by per-identity IsolationForest at threshold 0.65 → 5/6 detection (≥4/6 gate met). Parked as acceptable.
 
 ## Verified-at-build facts (things the spec flagged as unverified — record what was actually confirmed)
 - NIM base URL / model: endpoint UNVERIFIED (no live NVIDIA docs access at build; owner must confirm base_url + NIM_MODEL before online use). openai SDK 2.44.0 verified: OpenAI(base_url,api_key).chat.completions.create(model,messages,temperature,max_tokens). Offline default needs neither.

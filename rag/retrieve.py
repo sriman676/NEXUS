@@ -38,25 +38,29 @@ class ChromaClient:
         return out
 
 
-def _query_clauses(anomaly_features: dict, identity_profile: dict) -> str:
+def _query_clauses(anomaly_features: dict, identity_profile: dict, extra_terms: str = "") -> str:
     clauses: list[str] = []
     if anomaly_features.get("exfil_ratio", 0) > 2.0:
-        clauses.append("data exfiltration large outbound bytes")
+        clauses.append("data exfiltration large outbound bytes over C2")
     if anomaly_features.get("new_device_flag"):
-        clauses.append("lateral movement new device access")
+        clauses.append("remote services lateral movement new device valid accounts")
     if anomaly_features.get("privilege_esc_count", 0) > 0:
-        clauses.append("privilege escalation")
-    if anomaly_features.get("failed_auth_count", 0) > 5:
+        clauses.append("privilege escalation valid accounts")
+    if anomaly_features.get("failed_auth_count", 0) >= 1:
         clauses.append("brute force credential stuffing password spray")
+    # event content (command/process) grounds retrieval in real signals
+    if extra_terms:
+        clauses.append(extra_terms)
     clauses.append(str(identity_profile.get("role", "")))
-    clauses.append(str(identity_profile.get("clearance", identity_profile.get("clearance_level", ""))))
     return " ".join(c for c in clauses if c).strip() or "suspicious activity"
 
 
 def query_for_attribution(anomaly_features: dict, identity_profile: dict,
-                          n_results: int = 6, client: ChromaClient | None = None) -> list[dict]:
+                          n_results: int = 6, client: ChromaClient | None = None,
+                          extra_terms: str = "") -> list[dict]:
     client = client or ChromaClient()
-    return client.query("attck_techniques", _query_clauses(anomaly_features, identity_profile), n_results)
+    return client.query("attck_techniques",
+                        _query_clauses(anomaly_features, identity_profile, extra_terms), n_results)
 
 
 def query_next_stage(confirmed_ttps: list[str], n_results: int = 4,

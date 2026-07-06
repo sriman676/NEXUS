@@ -127,3 +127,10 @@ def ground_truth(name: str = "silent_vault") -> dict:
 
 
 SCENARIOS = {"silent_vault": inject_silent_vault, "silent_vault_b": inject_silent_vault_b}
+
+
+def load(name: str = "silent_vault") -> list[dict]:
+    """Deterministic attack-day event stream (background + 6 malicious stages) for a scenario."""
+    if name not in SCENARIOS:
+        raise ValueError(f"unknown scenario {name}")
+    return SCENARIOS[name]([])

@@ -24,6 +24,8 @@ class IdentityBaseline:
     model: IsolationForest
     dmin: float
     dmax: float
+    feat_mean: np.ndarray = field(default_factory=lambda: np.zeros(1))
+    feat_std: np.ndarray = field(default_factory=lambda: np.ones(1))
 
     def score(self, X: np.ndarray) -> float:
         df = float(self.model.decision_function(X)[0])
@@ -31,6 +33,12 @@ class IdentityBaseline:
             return 0.5
         anomaly = (self.dmax - df) / (self.dmax - self.dmin)
         return float(min(1.0, max(0.0, anomaly)))
+
+    def top_contributors(self, X: np.ndarray, k: int = 3) -> list[tuple[int, float]]:
+        """(feature_index, z-score) for the k most deviating features — UI explainability."""
+        z = (X[0] - self.feat_mean) / np.where(self.feat_std < 1e-9, 1.0, self.feat_std)
+        idx = np.argsort(-np.abs(z))[:k]
+        return [(int(i), float(round(z[i], 3))) for i in idx]
 
 
 def _cohort_key(identity_meta: dict) -> str:
@@ -52,7 +60,8 @@ class HybridDetector:
         model = IsolationForest(**self.isolation_forest_params)
         model.fit(feats)
         df = model.decision_function(feats)
-        return IdentityBaseline(key=key, model=model, dmin=float(df.min()), dmax=float(df.max()))
+        return IdentityBaseline(key=key, model=model, dmin=float(df.min()), dmax=float(df.max()),
+                                feat_mean=feats.mean(axis=0), feat_std=feats.std(axis=0))
 
     def build_baseline(self, identity_id: str, historical_events: list[dict]) -> IdentityBaseline | None:
         for e in historical_events:
@@ -91,6 +100,12 @@ class HybridDetector:
         if baseline is None:
             return 0.5   # cold start, no model → neutral
         return baseline.score(extract_features(event, self.known_devices))
+
+    def contributors(self, identity_id: str, event: dict, k: int = 3) -> list[tuple[int, float]]:
+        baseline = self._resolve(identity_id)
+        if baseline is None:
+            return []
+        return baseline.top_contributors(extract_features(event, self.known_devices), k)
 
     # ---- persistence (model + bounds together) ----
     def save(self, path: str) -> None:

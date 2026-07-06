@@ -77,10 +77,13 @@ class CARWRiskScorer:
                            threat_context: float = 0.0, vuln_exposure: float = 0.0) -> RiskScore:
         scope = identity_graph.get_access_scope(identity_id)
         blast = identity_graph.compute_blast_radius(identity_id)
+        max_crit = identity_graph.max_reachable_criticality(identity_id)  # NEXUS-BUILD §4.4 criticality term
+        # lateral reach toward crown jewels: half blast-size, half max reachable asset criticality
+        lateral = 0.5 * min(1.0, blast / _BLAST_CAP) + 0.5 * min(1.0, max_crit / 5.0)
         dims = {
             "behavioural_anomaly": float(min(1.0, max(0.0, anomaly_score))),
             "privilege_level": min(1.0, scope["privilege_level"] / 4.0),
-            "lateral_reach": min(1.0, blast / _BLAST_CAP),
+            "lateral_reach": float(min(1.0, lateral)),
             "threat_environment": float(min(1.0, max(0.0, threat_context))),
             "vulnerability_exposure": float(min(1.0, max(0.0, vuln_exposure))),
         }
