@@ -8,6 +8,21 @@ FastAPI powers the API, Streamlit powers the dashboard, and HIDRA is the core en
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](README.md)
 [![Install](https://img.shields.io/badge/One--command-setup-111827.svg)](README.md)
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Install](#install)
+- [Run It](#run-it)
+- [First Run Notes](#first-run-notes)
+- [Features](#features)
+- [Metrics Snapshot](#metrics-snapshot)
+- [Self-Evolution](#self-evolution)
+- [Security and Limits](#security-and-limits)
+- [Project Layout](#project-layout)
+- [Why the Requirements Are Split](#why-the-requirements-are-split)
+- [License](#license)
+
 ## At a Glance
 
 | What | Details |
@@ -26,21 +41,6 @@ FastAPI powers the API, Streamlit powers the dashboard, and HIDRA is the core en
 - Clear first-run notes for the offline/online split.
 - A compact feature overview and a more scan-friendly structure.
 - A GitHub-ready description you can copy into the repository summary.
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Install](#install)
-- [Run It](#run-it)
-- [First Run Notes](#first-run-notes)
-- [Features](#features)
-- [Metrics Snapshot](#metrics-snapshot)
-- [Self-Evolution](#self-evolution)
-- [Security and Limits](#security-and-limits)
-- [Project Layout](#project-layout)
-- [Why the Requirements Are Split](#why-the-requirements-are-split)
-- [License](#license)
 
 ## Overview
 
