@@ -148,3 +148,4 @@ self-hosted NIM container — which is why the OpenAI-compatible + offline-cache
 `rag/` ATT&CK ingest/retrieve · `llm/` single NIM/offline client · `playbooks/` + hash-chain audit ·
 `api/` FastAPI · `dashboard/` 7-page Streamlit console · `eval/` benchmark harness · `data/` synthetic + scenarios ·
 `tests/` full offline suite · `docs/generated/THREATMODEL.md` threat model.
+# NEXUS
